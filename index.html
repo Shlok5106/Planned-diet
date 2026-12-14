@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLANNED DIET – Indian diet planner</title>
+<meta name="claude:search" content="PLANNED DIET is a personalised Indian diet planner that runs fully in the browser with no login. A short questionnaire builds a 7-day meal plan from 210 Jain and regional recipes, then a daily dashboard tracks meals, calories, water, weight and streaks. Flat forest-green design with white cards, serif headings and instant, responsive controls.">
+<meta name="description" content="Personalised 7-day Indian diet plans with Jain options. No sign-up, saved on your device.">
+<link rel="canonical" href="https://planneddiet.online/">
+<!-- Share previews (WhatsApp, Instagram, LinkedIn, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLANNED DIET">
+<meta property="og:title" content="PLANNED DIET – your week of Indian meals, planned in two minutes">
+<meta property="og:description" content="Answer a few questions and get a free 7-day Indian diet plan with 210 recipes, including Jain options. No sign-up.">
+<meta property="og:url" content="https://planneddiet.online/">
+<meta property="og:image" content="https://planneddiet.online/assets/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PLANNED DIET – your week of Indian meals, planned in two minutes">
+<meta name="twitter:description" content="Free 7-day Indian diet plans with Jain options. No sign-up.">
+<meta name="twitter:image" content="https://planneddiet.online/assets/og-image.jpg">
+<link rel="apple-touch-icon" href="assets/logo-mark.png">
+<meta name="theme-color" content="#165b3d">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   VOICE   Calm, fresh and premium: a modern kitchen in daylight.
+   IDEA    A thali (Indian plate) as the plan: one plate, four meals, every day.
+   PICTURE No hero image: a centred, typography-led headline (flat design, ui-ux-pro-max).
+   COLOUR  Forest green #165b3d page (soft glow), mint-white text, flat white cards, emerald #047857 buttons, orange #EA580C accent.
+   TYPE    Lora (headings) + Raleway (body), lining numerals. 8px spacing grid.
+   ===================================================================== */
+
+/* ---------- 1. Design tokens (plain hex/rgba so every browser shows the same colours) ---------- */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;                       /* light = white, dark = black */
+  --bg-2:#f6f8f7;
+  --inset:#f4f6f5;                    /* small panels inside cards */
+  --glass:rgba(255,255,255,.72);
+  --glass-strong:rgba(255,255,255,.9);
+  --solid:#ffffff;
+  --line:rgba(15,23,42,.09);
+  --edge:rgba(255,255,255,.95); /* top light edge on glass */
+  --ink:#0f172a;
+  --mute:#4f5f72;
+  --dim:#7a8899;
+  /* Brand colours: brand = buttons, brand-2 = button highlight, mint/em = accents, soft = pale accent */
+  --brand:#165b3d; --brand-2:#2d7a4c; --mint:#34d399; --em:#059669; --soft:#a7f3d0;  /* forest (main) · leaf (secondary) · emerald (buttons & glow) */
+  --brand-ink:var(--brand);           /* brand coloured text */
+  --tint:rgba(22,91,61,0.08);
+  --sun:#f59e0b; --sun-ink:#b45309;
+  --red:#ef4444; --blue:#3b82f6;
+  --sh-1:0 1px 2px rgba(6,40,26,.12),0 6px 18px -6px rgba(6,40,26,.28);
+  --sh-2:0 2px 6px rgba(6,40,26,.14),0 18px 44px -14px rgba(6,40,26,.45),0 40px 80px -40px rgba(22,91,61,0.30);
+  --sh-glow:0 10px 30px -8px rgba(5,150,105,.6);
+  --r-sm:12px; --r:20px; --r-lg:28px; --pill:999px;
+  --ease:cubic-bezier(.2,0,0,1); --t:.15s;   /* skill: 150-200ms, fast and calm */
+  --wrap:1200px;
+  --display:'Lora',Georgia,'Times New Roman',serif;
+  --body:'Raleway',ui-sans-serif,system-ui,-apple-system,sans-serif;
+}
+/* One look only: sage-green page, white text on the green, white cards on top.
+   Colours are plain values (no light-dark()/color-mix()) for older browsers. */
+html:root,html:root[data-theme]{color-scheme:light}
+html:root{--bg:#165b3d;--inset:#f1f6f3;--glass:rgba(255,255,255,.9);--glass-strong:rgba(255,255,255,.95)}
+/* Anything sitting directly on the green gets white text; cards inside switch back to dark ink */
+.on-bg{--ink:#ffffff;--mute:#cfe8da;--dim:#a9d3bd;--brand-ink:#ffffff;--tint:rgba(167,243,208,.14);--line:rgba(167,243,208,.28);color:var(--ink)}
+.on-bg .eyebrow{border:1px solid rgba(167,243,208,.28);color:#d1fae5}
+.on-bg .card,.on-bg .glass,.on-bg .m-card,.on-bg .logo-tile{--ink:#0f172a;--mute:#4f5f72;--dim:#7a8899;--brand-ink:#165b3d;--tint:rgba(22,91,61,.08);--line:rgba(15,23,42,.09);color:var(--ink)}
+.on-bg .trust .ico{color:#6ee7b7}
+.on-bg .btn-ghost{--ink:#0f172a;--line:rgba(15,23,42,.09);color:#0f172a;background:rgba(255,255,255,.94)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:radial-gradient(75% 50% at 50% -5%,rgba(52,211,153,.26),rgba(52,211,153,0) 70%) fixed,radial-gradient(60% 40% at 100% 100%,rgba(5,150,105,.18),rgba(5,150,105,0) 70%) fixed,linear-gradient(180deg,#1b6646 0%,#165b3d 48%,#114a32 100%) fixed,#165b3d;color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,66px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+.muted{color:var(--mute)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--brand-ink);background:var(--tint);padding:6px 14px;border-radius:var(--pill)}
+::selection{background:#a7f3d0;color:#0b3a26}
+html{scrollbar-color:#2d7a4c #114a32}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* ---------- 3. Components: glass, buttons, chips ---------- */
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--edge),var(--sh-2);border-radius:var(--r)}
+.card{background:var(--solid);border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 var(--edge),var(--sh-1);transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.btn{--h:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 24px;border-radius:var(--pill);border:0;cursor:pointer;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;position:relative;transition:transform .2s var(--ease),box-shadow var(--t) var(--ease),background var(--t)}
+.btn .ico{transition:transform .25s var(--ease)}
+.btn:hover .ico.arrow{transform:translateX(4px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+/* Glossy primary: gradient body, top highlight, soft inner shadow, green glow */
+.btn-primary{color:#fff;background:linear-gradient(180deg,#0a9e6f 0%,#059669 55%,#047857 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.18),var(--sh-glow)}
+.btn-primary::after{content:"";position:absolute;inset:1px 1px 50% 1px;border-radius:var(--pill) var(--pill) 40% 40%;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.btn-primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.18),0 14px 40px -8px rgba(5,150,105,0.70)}
+.btn-ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--edge),var(--sh-1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-ghost:hover{border-color:rgba(52,211,153,0.50)}
+.btn-sm{--h:40px;padding:0 16px;font-size:14px}
+.btn-icon{--h:44px;width:44px;padding:0}
+.btn-danger{color:#fff;background:linear-gradient(180deg,#f87171,#dc2626);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px -8px rgba(220,38,38,.6)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:var(--pill);background:var(--tint);color:var(--brand-ink);white-space:nowrap}
+.chip.sun{background:#fef3c7;color:var(--sun-ink)}
+.chip.plain{background:#f1f5f9;color:var(--mute)}
+/* Animated link underline */
+.ulink{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size var(--t) var(--ease)}
+.ulink:hover{background-size:100% 2px}
+
+/* Scroll reveal (fade-up + scale-in) */
+[data-reveal]{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none}}
+/* Hover tilt cards (JS sets --rx/--ry) */
+
+</style>
+</head>
+<body>
+<a href="#main" class="sr">Skip to content</a>
+
+<!-- SVG icon sprite: one stroke style everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--em)"/></linearGradient></defs>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.6-9-8.6z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-6 6-6 9-1-1-2-2-2-4-1 2-1 4-1 7 0 4 3 7 7 7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 5 0 0 1 8 0l-3 3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+</svg>
+
+<!-- =========================== NAVBAR =========================== -->
+<style>
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(calc(100% - 24px),1200px);display:flex;align-items:center;gap:8px;padding:8px 8px 8px 8px;border-radius:var(--pill);transition:transform .4s var(--ease)}
+.nav.hide{transform:translate(-50%,-140%)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;letter-spacing:.04em;font-size:19px;margin-right:auto}
+.logo b span{color:var(--brand-ink)}
+/* The real logo always sits on a white tile so its see-through leaf veins read in every theme */
+.logo-tile{display:grid;place-items:center;background:#fff;border-radius:14px;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(15,23,42,.06),0 6px 16px -6px rgba(15,23,42,.25);flex:none}
+.logo-tile img{width:78%;height:auto}
+.logo .logo-tile{width:48px;height:48px;transition:transform .3s var(--ease)}
+.logo:hover .logo-tile{transform:rotate(-6deg) scale(1.06)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{position:relative;padding:10px 16px;border-radius:var(--pill);text-decoration:none;font-weight:600;font-size:15px;color:var(--mute);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--brand-ink);background:var(--tint)}
+.streak{text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:var(--pill);font-weight:700;color:var(--sun-ink);background:#fff7e6}
+.streak .ico{color:var(--sun);transition:transform .3s var(--ease)}
+.streak:hover .ico{transform:scale(1.2) rotate(-8deg)}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:#fff;background:linear-gradient(135deg,var(--mint),var(--em));border:0;cursor:pointer;box-shadow:var(--sh-glow);text-decoration:none}
+.menu-btn{display:none}
+/* Dynamic-island style Dashboard button: always visible, shows today's meal progress live */
+.island-btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 18px 0 5px;border-radius:var(--pill);text-decoration:none;color:#fff;background:linear-gradient(135deg,#2d7a4c,#165b3d);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px -10px rgba(0,0,0,.6);transition:transform .25s var(--ease),box-shadow .25s,padding .3s var(--ease)}
+.island-btn:hover{transform:translateY(-1px) scale(1.02);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px -10px rgba(0,0,0,.7)}
+.island-btn:active{transform:scale(.97)}
+.island-btn .i-wrap{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center}
+.island-btn .i-ring{position:absolute;inset:0;width:40px;height:40px;transform:rotate(-90deg)}
+.island-btn .i-logo{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.island-btn .i-logo img{width:20px;height:auto}
+.island-btn .i-ring circle{fill:none;stroke-width:3.5;stroke:rgba(255,255,255,.22)}
+.island-btn .i-ring .fg{stroke:#34d399;stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.island-btn .lbl{display:grid;line-height:1.1}
+.island-btn b{font-size:14px;font-weight:700}
+.island-btn small{font-size:12px;color:rgba(255,255,255,.7);font-weight:600;white-space:nowrap}
+.island-btn.active{box-shadow:0 0 0 3px rgba(52,211,153,.5),0 10px 24px -10px rgba(0,0,0,.6)}
+@media (max-width:520px){.island-btn{padding-right:14px}.island-btn b{font-size:13px}}
+@media (max-width:400px){.streak{display:none}}
+@media (max-width:920px){.nav-links{display:none}.menu-btn{display:inline-flex}.streak span.lbl{display:none}}
+@media (max-width:520px){.logo b{display:none}}
+/* Mobile drawer */
+.drawer{position:fixed;inset:12px 12px auto 12px;z-index:60;padding:16px;display:grid;gap:4px;transform:translateY(-120%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.drawer.open{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+@media (min-width:921px){.drawer{display:none}}
+.drawer a{padding:14px 16px;border-radius:var(--r-sm);text-decoration:none;font-weight:600;font-size:17px}
+.drawer a.active{background:var(--tint);color:var(--brand-ink)}
+.drawer .btn{justify-self:end}
+</style>
+<header class="nav glass" id="nav">
+  <a class="logo" href="#home" aria-label="PLANNED DIET home">
+    <span class="logo-tile"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span>
+    <b>PLANNED<span> DIET</span></b>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#plan" data-nav="plan">My plan</a>
+    <a href="#recipes" data-nav="recipes">Recipes</a>
+    <a href="#history" data-nav="history">History</a>
+  </nav>
+  <a class="island-btn" href="#dashboard" id="islandBtn" data-nav="dashboard" aria-label="Open today's dashboard"><span class="i-wrap"><svg class="i-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18" stroke-dasharray="113" stroke-dashoffset="113"/></svg><span class="i-logo"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span></span><span class="lbl"><b>Dashboard</b><small id="islandSub">Today</small></span></a>
+  <a class="streak" href="#dashboard" title="Days in a row with all meals done"><svg class="ico"><use href="#i-flame"/></svg><b id="streakCount">0</b><span class="lbl">day streak</span></a>
+    <a class="avatar" href="#profile" id="navAvatar" aria-label="Your profile">?</a>
+  <button class="btn btn-ghost btn-icon menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+</header>
+<nav class="drawer glass" id="drawer" aria-label="Mobile">
+  <button class="btn btn-ghost btn-icon" id="drawerClose" aria-label="Close menu"><svg class="ico"><use href="#i-x"/></svg></button>
+  <a href="#home" data-nav="home">Home</a>
+  <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+  <a href="#plan" data-nav="plan">My plan</a>
+  <a href="#recipes" data-nav="recipes">Recipes</a>
+  <a href="#history" data-nav="history">History</a>
+  <a href="#profile" data-nav="profile">Profile</a>
+</nav>
+
+<main id="main">
+<style>
+.view{display:none;padding-top:96px;min-height:100vh}
+.view.active{display:block;animation:viewIn .45s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin:24px 0 32px}
+.page-head p{margin-top:8px;max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.empty{text-align:center;padding:64px 24px;display:grid;justify-items:center;gap:16px}
+.empty .bubble{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--brand-ink)}
+.empty .bubble .ico{width:40px;height:40px}
+</style>
+
+<!-- ============================ HOME ============================ -->
+<section class="view" id="v-home" data-view="home" aria-labelledby="heroTitle">
+<style>
+.hero{min-height:calc(100vh - 96px);display:grid;align-items:center;position:relative}
+.hero{min-height:calc(86vh - 96px);padding:32px 0 72px}
+.hero-grid{display:grid;justify-items:center;text-align:center}
+.hero-copy{max-width:880px;display:grid;justify-items:center}
+.hero h1{font-size:clamp(34px,7vw,84px)}
+.sec-head{margin-inline:auto;text-align:center}
+.hero .lead{margin-inline:auto}
+.hero .ctas,.trust{justify-content:center}
+.brand-row{text-align:left}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;animation:rise .9s var(--ease) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.08s}.hero h1 .ln:nth-child(3)>span{animation-delay:.16s}
+.hero h1 .grad{background:linear-gradient(100deg,#a7f3d0,#6ee7b7 55%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.fade-in{animation:fadeUp .7s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.brand-row{display:flex;align-items:center;gap:14px}
+.brand-row .logo-tile{width:64px;height:64px;border-radius:18px}
+.brand-row b{display:block;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:18px;color:var(--brand-ink)}
+.brand-row span{font-size:14px;font-weight:600;color:var(--mute)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin:24px 0 32px;color:var(--mute)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-size:14px;font-weight:600;color:var(--mute)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust .ico{color:var(--em);width:18px;height:18px}
+.scroll-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--line);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--em);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media (max-width:860px){.hero{min-height:auto;padding:24px 0 56px}.scroll-cue{display:none}}
+
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{padding:24px}
+.stat b{font-family:var(--display);font-size:clamp(32px,4vw,48px);font-weight:800;display:block;line-height:1;color:var(--brand-ink)}
+.stat span{color:var(--mute);font-weight:500;font-size:15px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* How it works */
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head p{margin-top:16px;font-size:18px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{padding:32px}
+.step .num{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--mint),var(--em));box-shadow:var(--sh-glow);margin-bottom:24px;transform:translateZ(30px)}
+.step h3{margin-bottom:8px}
+@media (max-width:860px){.steps3{grid-template-columns:1fr}}
+
+/* Bento features */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.bento .card{padding:32px;overflow:hidden;position:relative}
+.b-wide{grid-column:span 4}.b-narrow{grid-column:span 2}.b-half{grid-column:span 3}
+.bento h3{margin:16px 0 8px}
+.fi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--brand-ink)}
+.mini-ring{display:flex;gap:24px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.mini-meals{display:grid;gap:8px;flex:1;min-width:200px}
+.mini-meals div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--inset);font-size:14px;font-weight:600}
+.mini-meals .ok{color:var(--em)}
+@media (max-width:860px){.b-wide,.b-narrow,.b-half{grid-column:span 6}}
+
+/* Marquee of real recipe names */
+.try-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.try-chip{min-height:44px;padding:10px 18px;border-radius:var(--pill);background:#fff;border:1px solid #d6ebe1;font:600 15px var(--body);color:#0f172a;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background-color var(--t),border-color var(--t)}
+.try-chip:hover{background:#ecfdf5;border-color:#059669}
+.try-chip:active{background:#d1fae5}
+.try-chip i{width:8px;height:8px;border-radius:50%;background:#059669;flex:none}
+.try-chip i.nj{background:#ea580c}
+.cta-band{padding:clamp(40px,6vw,72px);text-align:center;border-radius:var(--r-lg);color:#fff;background:radial-gradient(120% 140% at 50% 0%,#10b981 0%,#059669 45%,#047857 100%);border:1px solid rgba(255,255,255,.25);box-shadow:var(--sh-2);position:relative;overflow:hidden}
+.cta-band p{opacity:.85;margin:16px auto 32px;max-width:48ch;font-size:18px}
+.cta-band .btn-primary{background:#fff;color:var(--brand);box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+.cta-band .btn-primary::after{display:none}
+</style>
+  <div class="hero on-bg">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="brand-row fade-in"><span class="logo-tile"><img src="assets/logo-mark.png" alt="PLANNED DIET logo" width="250" height="239"></span><div><b>PLANNED DIET</b><span>210 Indian recipes · Jain friendly</span></div></div>
+        <h1 id="heroTitle" style="margin-top:24px">
+          <span class="ln"><span>Your whole week</span></span>
+          <span class="ln"><span>of meals, <span class="grad">planned</span></span></span>
+          <span class="ln"><span>in two minutes.</span></span>
+        </h1>
+        <p class="lead fade-in" style="animation-delay:.25s">Answer a few quick questions. Get a 7-day Indian diet plan that fits your body, goal and food rules, then track it day by day on your own dashboard.</p>
+        <div class="ctas fade-in" style="animation-delay:.35s">
+          <a class="btn btn-primary" href="#quiz" id="heroCta">Build my plan <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#recipes">Browse recipes</a>
+        </div>
+        <div class="trust fade-in" style="animation-delay:.45s">
+          <span><svg class="ico"><use href="#i-shield"/></svg>No sign-up</span>
+          <span><svg class="ico"><use href="#i-check"/></svg>Saved on your device</span>
+          <span><svg class="ico"><use href="#i-bolt"/></svg>Free</span>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="card stat" data-reveal><b>210</b><span>recipes in the library</span></div>
+      <div class="card stat" data-reveal><b>105</b><span>Jain sattvic recipes</span></div>
+      <div class="card stat" data-reveal><b>7</b><span>day plans, varied daily</span></div>
+      <div class="card stat" data-reveal><b>0</b><span>accounts or passwords</span></div>
+    </div>
+  </div>
+
+  <section class="band" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec-head on-bg" data-reveal><span class="eyebrow">How it works</span><h2 id="howTitle" style="margin-top:16px">From questions to a plate you can follow</h2></div>
+      <div class="steps3">
+        <article class="card step" data-reveal><div class="num">1</div><h3>Tell us about you</h3><p class="muted">Age, height, weight, activity, goal and food rules like Jain, vegetarian or allergies. One question at a time.</p></article>
+        <article class="card step" data-reveal><div class="num">2</div><h3>Get your 7-day plan</h3><p class="muted">We work out your BMI, BMR and daily calories, then pick and portion real recipes to hit your target.</p></article>
+        <article class="card step" data-reveal><div class="num">3</div><h3>Track it daily</h3><p class="muted">Tick off meals, log water and weight, swap a dish you don't fancy, and build your streak.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-head on-bg" data-reveal><span class="eyebrow">Inside the app</span><h2 id="featTitle" style="margin-top:16px">Everything you need, nothing you don't</h2></div>
+      <div class="bento">
+        <article class="card b-wide" data-reveal>
+          <div class="fi"><svg class="ico"><use href="#i-chart"/></svg></div>
+          <h3>A dashboard for today</h3>
+          <p class="muted">See calories eaten against your target, tick each meal, and watch the ring fill.</p>
+          <div class="mini-ring">
+            <svg width="120" height="120" viewBox="0 0 120 120" aria-label="Example: 72 percent of daily calories"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--tint)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#lg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="226 314" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="24" fill="currentColor">72%</text></svg>
+            <div class="mini-meals"><div>Breakfast · Poha <span class="ok">Done</span></div><div>Lunch · Palak dal <span class="ok">Done</span></div><div>Dinner · Khichdi <span class="muted">Later</span></div></div>
+          </div>
+          <p class="muted" style="font-size:13px;margin-top:16px">Example data</p>
+        </article>
+        <article class="card b-narrow" data-reveal><div class="fi"><svg class="ico"><use href="#i-leaf"/></svg></div><h3>Jain sattvic</h3><p class="muted">105 recipes with no onion, garlic or root vegetables. Pick Jain in the quiz and every meal follows it.</p></article>
+        <article class="card b-half" data-reveal><div class="fi"><svg class="ico"><use href="#i-swap"/></svg></div><h3>Swap any meal</h3><p class="muted">Don't fancy a dish? Swap it for one that fits the same diet and goal, portioned to the same calories.</p></article>
+        <article class="card b-half" data-reveal><div class="fi"><svg class="ico"><use href="#i-cart"/></svg></div><h3>Weekly grocery list</h3><p class="muted">Every ingredient from your plan in one checklist you can copy to your phone.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:clamp(56px,8vw,112px)" aria-labelledby="tryTitle">
+    <div class="wrap">
+      <div class="sec-head on-bg"><h2 id="tryTitle">Peek at a recipe</h2><p>Tap any dish to see ingredients, method and nutrition.</p></div>
+      <div class="try-row" id="tryRow"></div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
+    <div class="cta-band" data-reveal>
+      <span class="logo-tile" style="width:76px;height:76px;border-radius:22px;margin:0 auto 20px"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span>
+      <h2>Ready when you are</h2>
+      <p>It takes about two minutes. Nothing leaves your device.</p>
+      <a class="btn btn-primary" href="#quiz">Start the questionnaire <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== QUESTIONNAIRE ======================== -->
+<section class="view" id="v-quiz" data-view="quiz" aria-labelledby="qTitle">
+<style>
+.quiz{max-width:760px;margin:0 auto;padding:24px 0 64px}
+.q-top{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.q-bar{flex:1;height:8px;border-radius:8px;background:var(--tint);overflow:hidden}
+.q-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--em),var(--mint));transition:width .4s var(--ease)}
+.q-count{font-weight:700;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.q-card{padding:clamp(24px,4vw,48px)}
+.q-card h2{font-size:clamp(26px,3.4vw,38px)}
+.q-hint{margin-top:8px;color:var(--mute)}
+.q-body{margin-top:32px;animation:qIn .35s var(--ease) both}
+.q-body.back{animation-name:qBack}
+@keyframes qIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes qBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{position:relative;text-align:left;padding:18px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--solid);cursor:pointer;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,transform .2s var(--ease),box-shadow .25s}
+.opt:hover{transform:translateY(-2px);box-shadow:var(--sh-1);border-color:rgba(52,211,153,0.50)}
+.opt[aria-pressed=true]{border-color:var(--em);background:var(--tint);box-shadow:0 0 0 4px rgba(52,211,153,0.15)}
+.opt .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--brand-ink);transition:transform .25s var(--ease)}
+.opt[aria-pressed=true] .oi{background:linear-gradient(135deg,var(--mint),var(--em));color:#fff;transform:scale(1.06)}
+.opt b{display:block;font-size:16px}
+.opt small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+.opt .tick{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:.25s var(--ease)}
+.opt .tick .ico{width:14px;height:14px;stroke-width:3}
+.opt[aria-pressed=true] .tick{opacity:1;transform:none}
+.field{width:100%;height:60px;padding:0 20px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--solid);font-size:18px;font-weight:600;transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:var(--em);box-shadow:0 0 0 4px rgba(52,211,153,0.18)}
+/* Big number slider */
+.rng{display:grid;gap:24px}
+.rng-val{display:flex;align-items:center;justify-content:center;gap:24px}
+.rng-val output{font-family:var(--display);font-weight:800;font-size:clamp(56px,9vw,88px);line-height:1;font-variant-numeric:tabular-nums;color:var(--brand-ink);min-width:3ch;text-align:center}
+.rng-val output small{font-size:20px;color:var(--mute);font-weight:600;margin-left:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:10px;background:linear-gradient(90deg,var(--em) var(--p,50%),var(--tint) var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--em);box-shadow:0 4px 14px rgba(5,150,105,0.40);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--em);box-shadow:0 4px 14px rgba(5,150,105,0.40)}
+.rng-scale{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;font-weight:600}
+.live-chip{justify-self:center}
+.chips-pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick{height:44px;padding:0 18px;border-radius:var(--pill);border:1.5px solid var(--line);background:var(--solid);font-weight:600;cursor:pointer;transition:.2s var(--ease)}
+.pick:hover{border-color:rgba(52,211,153,0.50)}
+.pick[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.pick.no[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.q-nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+.review{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.review div{padding:14px 16px;border-radius:var(--r-sm);background:var(--inset);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.review span{color:var(--mute);font-size:14px}
+.review b{text-align:right}
+.review button{all:unset;cursor:pointer;color:var(--brand-ink);font-size:13px;font-weight:700}
+.kbd{font-size:13px;color:var(--dim);text-align:center;margin-top:16px}
+</style>
+  <div class="wrap quiz">
+    <div class="q-top on-bg"><div class="q-bar" aria-hidden="true"><i id="qBar"></i></div><span class="q-count" id="qCount">1 / 11</span></div>
+    <div class="glass q-card">
+      <h2 id="qTitle" tabindex="-1">Question</h2>
+      <p class="q-hint" id="qHint"></p>
+      <div class="q-body" id="qBody"></div>
+      <div class="q-nav">
+        <button class="btn btn-ghost" id="qPrev">Back</button>
+        <button class="btn btn-primary" id="qNext">Continue <svg class="ico arrow"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <p class="kbd on-bg">Press Enter to continue</p>
+  </div>
+</section>
+
+<!-- ===================== GENERATING OVERLAY ===================== -->
+<style>
+.gen{position:fixed;inset:0;z-index:70;display:none;place-items:end center;padding-bottom:12vh;background:radial-gradient(60% 60% at 50% 45%,rgba(22,91,61,0),#165b3d 85%)}
+.gen.on{display:grid;animation:fadeUp .3s var(--ease) both}
+.gen-box{padding:24px 32px;text-align:center;min-width:min(420px,90vw)}
+.gen-box h3{font-size:24px}
+.gen-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;text-align:left}
+.gen-steps li{display:flex;gap:10px;align-items:center;color:var(--dim);font-weight:600;transition:color .3s}
+.gen-steps li .d{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:.3s}
+.gen-steps li.on{color:var(--ink)}
+.gen-steps li.on .d{border-color:var(--em);border-top-color:transparent;animation:spin .8s linear infinite}
+.gen-steps li.done{color:var(--ink)}
+.gen-steps li.done .d{background:var(--em);border-color:var(--em);color:#fff;animation:none}
+.gen-steps .ico{width:14px;height:14px;stroke-width:3;opacity:0}
+.gen-steps li.done .ico{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div class="gen" id="gen" role="status" aria-live="polite">
+  <div class="glass gen-box">
+    <span class="logo-tile" style="width:56px;height:56px;margin:0 auto 12px;animation:pop .6s var(--ease) both"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span>
+    <h3>Cooking up your week</h3>
+    <ul class="gen-steps" id="genSteps"></ul>
+  </div>
+</div>
+
+<!-- ========================== DIET PLAN ========================== -->
+<section class="view" id="v-plan" data-view="plan" aria-labelledby="planTitle">
+<style>
+.metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;margin-bottom:24px}
+.metric{padding:24px;display:flex;flex-direction:column;gap:8px}
+.metric .lbl{font-weight:600;color:var(--mute);font-size:14px}
+.metric .big{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.metric .big small{font-size:18px;color:var(--mute);font-weight:600}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+.kv div{padding:12px 14px;border-radius:12px;background:var(--inset)}
+.kv span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.kv b{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.gauge{width:100%;max-width:260px;margin:0 auto;display:block}
+.donut-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.legend{display:grid;gap:10px;flex:1;min-width:140px}
+.legend div{display:flex;align-items:center;gap:10px;font-size:15px}
+.legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:960px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:first-child{grid-column:span 2}}
+@media (max-width:600px){.metrics{grid-template-columns:1fr}.metrics .metric:first-child{grid-column:auto}}
+/* Day tabs: native horizontal scroller */
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;margin:0 -4px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{scroll-snap-align:start;flex:none;min-width:88px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--solid);cursor:pointer;text-align:center;transition:.25s var(--ease)}
+.day b{display:block;font-family:var(--display);font-size:17px}
+.day span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.day:hover{transform:translateY(-2px)}
+.day[aria-selected=true]{background:linear-gradient(180deg,#2d7a4c,#165b3d);color:#fff;border-color:transparent;box-shadow:var(--sh-glow)}
+.day[aria-selected=true] span{color:rgba(255,255,255,.8)}
+.day .today{display:block;font-size:11px;font-weight:700;color:var(--sun-ink)}
+.day[aria-selected=true] .today{color:#fde68a}
+.meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:760px){.meals{grid-template-columns:1fr}}
+.meal{padding:24px;display:flex;flex-direction:column;gap:12px}
+.meal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.slot{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mute)}
+.slot i{width:10px;height:10px;border-radius:50%}
+.meal h3{font-size:20px;line-height:1.25}
+.macro-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.macro-row div{padding:10px;border-radius:12px;background:var(--inset);text-align:center}
+.macro-row b{display:block;font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
+.macro-row span{font-size:12px;color:var(--mute);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.meal-acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.insights{padding:24px;margin-top:24px;display:grid;gap:12px}
+.insights li{display:flex;gap:12px;align-items:flex-start}
+.insights ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.insights li .ico{color:var(--em);margin-top:3px}
+.disclaimer{font-size:13px;color:var(--dim);margin-top:16px}
+.grocery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.g-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--inset);cursor:pointer}
+.g-item input{width:20px;height:20px;accent-color:var(--em);margin-top:2px;flex:none}
+.g-item.got span{text-decoration:line-through;color:var(--dim)}
+.g-item small{display:block;color:var(--mute)}
+</style>
+  <div class="wrap" id="planWrap"></div>
+</section>
+
+<!-- ========================== DASHBOARD ========================== -->
+<section class="view" id="v-dashboard" data-view="dashboard" aria-labelledby="dashTitle">
+<style>
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-bottom:64px}
+.dash>.card{padding:24px}
+.c-ring{grid-column:span 5}.c-meals{grid-column:span 7}.c-water{grid-column:span 4}.c-weight{grid-column:span 8}.c-streak{grid-column:span 6}.c-extra{grid-column:span 6}
+@media (max-width:1000px){.c-ring,.c-meals{grid-column:span 12}.c-water{grid-column:span 5}.c-weight{grid-column:span 7}}
+@media (max-width:720px){.dash>.card{grid-column:span 12!important}}
+.c-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.c-title h3{font-size:19px}
+.ring-wrap{display:grid;place-items:center;position:relative;margin:8px auto 16px;width:220px;height:220px}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-wrap circle{fill:none;stroke-width:18;stroke-linecap:round}
+.ring-wrap .fg{transition:stroke-dashoffset .8s var(--ease)}
+.ring-mid{position:absolute;text-align:center}
+.ring-mid b{font-family:var(--display);font-size:44px;font-weight:800;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.ring-mid span{color:var(--mute);font-size:14px;font-weight:600}
+.bars{display:grid;gap:14px}
+.bar-l{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.bar-l span{color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:10px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:10px;width:0;transition:width .8s var(--ease)}
+.check-list{display:grid;gap:12px}
+.check{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--inset);cursor:pointer;transition:border-color .2s,background .25s,transform .2s var(--ease);text-align:left;width:100%}
+.check:hover{transform:translateX(3px)}
+.check .box{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:var(--solid);transition:.25s var(--ease)}
+.check .box .ico{width:16px;height:16px;stroke-width:3;color:#fff;opacity:0;transform:scale(.4);transition:.25s var(--ease)}
+.check[aria-checked=true]{border-color:rgba(5,150,105,0.40);background:var(--tint)}
+.check[aria-checked=true] .box{background:var(--em);border-color:var(--em)}
+.check[aria-checked=true] .box .ico{opacity:1;transform:none}
+.check[aria-checked=true] .nm{text-decoration:line-through;text-decoration-color:var(--em);color:var(--mute)}
+.check .meta{flex:1;min-width:0}
+.check .nm{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.check small{color:var(--mute);font-weight:600}
+.check .kc{font-family:var(--display);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Water glass with animated wave */
+.water{display:flex;gap:24px;align-items:center}
+.glass-cup{position:relative;width:96px;height:140px;border-radius:8px 8px 24px 24px;border:3px solid #cfe0ea;overflow:hidden;background:#f4fafd;flex:none}
+.glass-cup .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#60a5fa,#2563eb);transition:height .6s var(--ease)}
+.glass-cup .fill::before{content:"";position:absolute;left:-50%;top:-10px;width:200%;height:20px;background:radial-gradient(12px 10px at 12px 10px,#60a5fa 98%,transparent) 0 0/24px 20px repeat-x;animation:wave 2s linear infinite}
+@keyframes wave{to{transform:translateX(24px)}}
+.water-num b{font-family:var(--display);font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}
+.water-btns{display:flex;gap:8px;margin-top:12px}
+.fig{position:relative;min-height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.inline-form{display:flex;gap:8px;flex-wrap:wrap}
+.inline-form .field{height:48px;font-size:16px;flex:1;min-width:120px}
+.heat{max-width:340px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.heat i{aspect-ratio:1;border-radius:6px;background:var(--tint)}
+.heat i.l1{background:rgba(52,211,153,0.35)}.heat i.l2{background:rgba(5,150,105,0.60)}.heat i.l3{background:var(--em)}
+.heat i.now{outline:2px solid var(--sun);outline-offset:1px}
+.streak-big{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.streak-big .flame{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;box-shadow:0 10px 30px -8px rgba(249,115,22,.6)}
+.streak-big .flame .ico{width:28px;height:28px}
+.streak-big b{font-family:var(--display);font-size:40px;font-weight:800;line-height:1}
+.extra-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.extra-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--inset)}
+.mood{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+textarea.field{height:96px;padding:14px 16px;font-size:16px;font-weight:500;resize:vertical;margin-top:12px}
+</style>
+  <div class="wrap" id="dashWrap"></div>
+</section>
+
+<!-- =========================== RECIPES =========================== -->
+<section class="view" id="v-recipes" data-view="recipes" aria-labelledby="recTitle">
+<style>
+.r-tools{display:grid;gap:16px;margin-bottom:24px;position:sticky;top:88px;z-index:5;padding:12px;border-radius:var(--r)}
+@media (max-width:900px){.r-tools{position:static}}
+.search{position:relative}
+.search .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--dim)}
+.search .field{padding-left:52px;height:52px;font-size:16px}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.filters .pick{flex:none;height:40px;font-size:14px}
+.r-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;padding-bottom:64px}
+.r-card{padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;border:1px solid var(--line)}
+.r-art{height:120px;position:relative;display:grid;place-items:center;overflow:hidden}
+.r-art>svg{width:84px;height:84px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));transition:transform .4s var(--ease)}
+.r-card:hover .r-art>svg{transform:translateY(-4px) rotate(-6deg) scale(1.05)}
+.r-art .chip{position:absolute;top:12px;left:12px}
+.fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--glass-strong);cursor:pointer;color:var(--dim);transition:transform .2s var(--ease)}
+.fav:hover{transform:scale(1.1)}
+.fav[aria-pressed=true]{color:var(--red)}
+.fav[aria-pressed=true] .ico{fill:currentColor}
+.r-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.r-body h3{font-size:18px;line-height:1.3}
+.r-stats{display:flex;gap:16px;font-size:14px;color:var(--mute);font-weight:600;margin-top:auto;flex-wrap:wrap}
+.r-stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.more{display:flex;justify-content:center;padding-bottom:64px;margin-top:-32px}
+</style>
+  <div class="wrap">
+    <div class="page-head on-bg"><div><h2 id="recTitle">Recipe library</h2><p class="muted" id="recSub">Every dish the planner can choose from.</p></div></div>
+    <div class="r-tools glass">
+      <label class="search"><span class="sr">Search recipes</span><svg class="ico"><use href="#i-search"/></svg><input class="field" id="rSearch" type="search" placeholder="Search dal, paneer, high protein, Gujarati…" autocomplete="off"></label>
+      <div class="filters" id="rFilters" role="group" aria-label="Filter recipes"></div>
+    </div>
+    <div class="r-grid" id="rGrid"></div>
+    <div class="more" id="rMore"></div>
+  </div>
+</section>
+
+<!-- =========================== HISTORY =========================== -->
+<section class="view" id="v-history" data-view="history" aria-labelledby="histTitle">
+<style>
+.h-list{display:grid;gap:16px;padding-bottom:64px}
+.h-item{padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.h-item .meta{flex:1;min-width:220px}
+.h-item h3{font-size:18px}
+.h-item .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.h-item.current{border-color:var(--em);box-shadow:0 0 0 3px rgba(52,211,153,0.18),var(--sh-1)}
+</style>
+  <div class="wrap">
+    <div class="page-head on-bg"><div><h2 id="histTitle">Plan history</h2><p class="muted">Your last 10 plans, kept on this device. Restore any of them.</p></div></div>
+    <div class="h-list" id="hList"></div>
+  </div>
+</section>
+
+<!-- =========================== PROFILE =========================== -->
+<section class="view" id="v-profile" data-view="profile" aria-labelledby="profTitle">
+<style>
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding-bottom:64px}
+@media (max-width:860px){.prof{grid-template-columns:1fr}}
+.prof .card{padding:24px}
+.p-hero{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+.p-hero .avatar{width:72px;height:72px;font-size:28px;cursor:default}
+.p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.p-grid label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--mute)}
+.p-grid .field{height:48px;font-size:16px;padding:0 14px}
+select.field{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+@media (max-width:480px){.p-grid{grid-template-columns:1fr}}
+.danger-zone{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:12px}
+</style>
+  <div class="wrap">
+    <div class="page-head on-bg"><div><h2 id="profTitle">Profile & data</h2><p class="muted">Everything is stored in this browser only. Back it up to move it to another device.</p></div></div>
+    <div class="prof" id="profWrap"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<style>
+.foot{border-top:1px solid var(--line);padding:32px 0;margin-top:0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-brand .logo-tile{width:52px;height:52px}
+.foot-brand b{font-family:var(--display);letter-spacing:.1em;color:var(--ink)}
+</style>
+<footer class="foot on-bg">
+  <div class="wrap">
+    <span class="foot-brand"><span class="logo-tile"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span><span><b>PLANNED DIET</b><br>© <span id="yr"></span> · General guidance, not medical advice.</span></span>
+    <span class="kbd-hint">Shortcuts: <kbd>D</kbd> dashboard · <kbd>P</kbd> plan · <kbd>R</kbd> recipes · <kbd>/</kbd> search</span>
+    <nav aria-label="Footer"><a class="ulink" href="#quiz">Questionnaire</a><a class="ulink" href="#recipes">Recipes</a><a class="ulink" href="#profile">Your data</a></nav>
+  </div>
+</footer>
+
+<!-- ============================ MODAL ============================ -->
+<style>
+dialog.modal{border:0;padding:0;background:transparent;color:var(--ink);width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 48px);overflow:visible}
+dialog.modal::backdrop{background:rgba(7,19,13,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.modal[open] .m-box{animation:mIn .3s var(--ease) both}
+@keyframes mIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.m-box{background:var(--glass-strong);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--edge),0 40px 100px -20px rgba(0,0,0,.45);border-radius:var(--r-lg);padding:clamp(20px,4vw,32px);max-height:calc(100vh - 48px);overflow:auto;position:relative}
+.m-close{position:absolute;top:12px;right:12px}
+.m-box h2{font-size:clamp(24px,3vw,30px);padding-right:48px}
+.m-sec{margin-top:24px}
+.m-sec h4{font-size:16px;margin-bottom:10px}
+.m-sec ol,.m-sec ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.alt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--solid);cursor:pointer;transition:.2s var(--ease)}
+.alt:hover{border-color:var(--em);transform:translateY(-2px);box-shadow:var(--sh-1)}
+.alt .meta{flex:1}
+.alt b{display:block}
+.alt small{color:var(--mute)}
+textarea.code{width:100%;min-height:160px;font:13px/1.5 ui-monospace,Menlo,monospace;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--solid)}
+/* Toast */
+.toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:grid;gap:8px;justify-items:center;pointer-events:none;width:calc(100% - 32px)}
+.toast{padding:12px 20px;border-radius:var(--pill);font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;animation:fadeUp .3s var(--ease) both;max-width:100%}
+.toast .ico{color:var(--em)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95;width:100%;height:100%}
+/* Print: only the plan */
+@media print{.nav,.drawer,.foot,#confetti,.actions,.meal-acts,.days,.no-print{display:none!important}.view{display:none!important;padding:0}#v-plan{display:block!important}#planWrap::before{content:'PLANNED DIET';display:block;font:800 20px var(--display);letter-spacing:.12em;color:#165b3d;margin-bottom:8px}.card,.glass{box-shadow:none;backdrop-filter:none;background:#fff;border:1px solid #ddd}body{background:#fff;color:#000}}
+</style>
+<dialog class="modal" id="modal" aria-labelledby="mTitle"><div class="m-box"><button class="btn btn-ghost btn-icon m-close" id="mClose" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button><div id="mBody"></div></div></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+
+
+<!-- =====================================================================
+     FLAT DESIGN SYSTEM (from the ui-ux-pro-max skill: "Flat Design" for a
+     health/diet product). Last in the cascade so it wins over earlier rules.
+     - No glass, no glossy gradients, no glows on cards, no 3D, no gradient text
+     - Solid surfaces + 1px borders, typography-led hierarchy (Lora + Raleway)
+     - Fast feedback: 80-150ms press/hover, no entrance delays
+     - Buttons: emerald #047857 with white text (5.5:1 contrast, AA)
+     - Accent: macro orange #EA580C for streaks and highlights
+     ===================================================================== -->
+<style>
+:root{--sh-1:none;--sh-2:none;--sh-glow:none;--line:#e1f2ed;--inset:#f0f8f6;--sun:#ea580c;--sun-ink:#c2410c;--r:16px;--r-lg:20px}
+body{font-variant-numeric:lining-nums;font-weight:500}
+.muted,p{font-weight:500}
+h1,h2,h3,h4{letter-spacing:-.01em;font-weight:700}
+.hero h1{font-weight:700;letter-spacing:-.02em}
+.big,.stat b,.kv b,.streak-big b{font-variant-numeric:lining-nums proportional-nums}
+.ring-mid b,.macro-row b,.water-num b,.bar-l span,.kc{font-variant-numeric:lining-nums tabular-nums}
+/* surfaces: solid, bordered, no blur */
+.glass,.m-box,.theme-pop,.drawer,.toast{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid var(--line)!important}
+.card{box-shadow:none;border:1px solid var(--line);transition:border-color var(--t)}
+.card:hover{border-color:#a7dcc4}
+.nav{box-shadow:0 1px 0 rgba(6,40,26,.08)!important}
+dialog.modal::backdrop{background:rgba(6,30,20,.62);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* buttons: flat, instant feedback, no layout shift */
+.btn{transition:background-color var(--t),border-color var(--t),color var(--t);cursor:pointer}
+.btn:active{transform:none;opacity:.86}
+.btn-primary{background:#047857;box-shadow:none}
+.btn-primary::after{display:none}
+.btn-primary:hover{background:#065f46;box-shadow:none}
+.btn-primary:active{background:#064e3b;opacity:1}
+.btn-ghost{background:#fff;border:1px solid #cfe6db;box-shadow:none;backdrop-filter:none}
+.btn-ghost:hover{background:#ecfdf5;border-color:#059669}
+.btn-danger{background:#dc2626;box-shadow:none}.btn-danger:hover{background:#b91c1c}
+.btn .ico.arrow{transition:transform var(--t)}
+/* brand blocks */
+.island-btn{background:#165b3d;box-shadow:none;transition:background-color var(--t)}
+.island-btn:hover{background:#114a32;transform:none;box-shadow:none}
+.island-btn:active{background:#0e3d29;transform:none}
+.island-btn.active{box-shadow:0 0 0 2px #059669}
+.day{transition:border-color var(--t),background-color var(--t)}
+.day:hover{transform:none;border-color:#059669}
+.day[aria-selected=true]{background:#165b3d;box-shadow:none}
+.step .num{background:#047857;box-shadow:none;transform:none}
+.cta-band{background:#047857;border:0;box-shadow:none}
+.cta-band .btn-primary{background:#fff;color:#165b3d}
+.cta-band .btn-primary:hover{background:#ecfdf5}
+.hero h1 .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#6ee7b7}
+.logo-tile{box-shadow:0 0 0 1px rgba(15,23,42,.08)}
+.avatar{background:#047857;box-shadow:none}
+.streak{background:#fff4ed;color:#c2410c}.streak .ico{color:#ea580c}
+.streak-big .flame{background:#ea580c;box-shadow:none}
+.chip.sun{background:#fff4ed;color:#c2410c}
+/* questionnaire: crisp selection, no bounce */
+.opt{transition:border-color var(--t),background-color var(--t)}
+.opt:hover{transform:none;box-shadow:none}
+.opt[aria-pressed=true]{background:#ecfdf5;border-color:#047857;box-shadow:none}
+.opt[aria-pressed=true] .oi{background:#047857;transform:none}
+.opt .tick{transition:opacity var(--t)}
+.pick{transition:background-color var(--t),border-color var(--t),color var(--t)}
+.pick[aria-pressed=true]{background:#047857;border-color:#047857}
+.q-body,.q-body.back{animation-duration:.14s}
+input[type=range]::-webkit-slider-thumb{box-shadow:none;border-color:#047857}
+input[type=range]::-moz-range-thumb{box-shadow:none;border-color:#047857}
+input[type=range]{background:linear-gradient(90deg,#047857 var(--p,50%),#d6ebe1 var(--p,50%))}
+/* dashboard: quick, meaningful motion only */
+.check{transition:border-color var(--t),background-color var(--t)}
+.check:hover{transform:none;border-color:#a7dcc4}
+.check .box,.check .box .ico{transition:background-color var(--t),opacity var(--t),transform var(--t)}
+.ring-wrap .fg{transition:stroke-dashoffset .35s var(--ease)}
+.bar i{transition:width .35s var(--ease)}
+.glass-cup .fill{transition:height .35s var(--ease)}
+.r-card:hover .r-art>svg{transform:none}
+.r-art>svg{filter:none}
+.fav:hover{transform:none}
+.alt{transition:border-color var(--t)}
+.alt:hover{transform:none;box-shadow:none}
+.toast{color:#0f172a}
+/* pages appear instantly (no fade-up delays) */
+.view.active{animation:viewIn .12s linear both}
+@keyframes viewIn{from{opacity:.4}to{opacity:1}}
+[data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+.fade-in,.hero h1 .ln>span{animation:none}
+/* keyboard shortcut hint */
+.kbd-hint{font-size:13px;color:#a9d3bd}
+.kbd-hint kbd{font:600 12px var(--body);background:rgba(255,255,255,.12);border:1px solid rgba(167,243,208,.3);border-radius:6px;padding:1px 6px;color:#fff}
+@media (pointer:coarse){.kbd-hint{display:none}}
+</style>
+
+<!-- Scripts: data first, then the 3D scene (Three.js, lazy), then the app -->
+<script src="js/recipes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
