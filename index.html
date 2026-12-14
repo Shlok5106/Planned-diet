@@ -329,13 +329,13 @@ html{scrollbar-color:#2d7a4c #114a32}
       <div class="hero-copy">
         <div class="brand-row fade-in"><span class="logo-tile"><img src="assets/logo-mark.png" alt="PLANNED DIET logo" width="250" height="239"></span><div><b>PLANNED DIET</b><span>210 Indian recipes · Jain friendly</span></div></div>
         <h1 id="heroTitle" style="margin-top:24px">
-          <span class="ln"><span>Your whole week</span></span>
-          <span class="ln"><span>of meals, <span class="grad">planned</span></span></span>
+          <span class="ln"><span>Your week of meals,</span></span>
+          <span class="ln ln-rot"><span><span class="rot" id="rot" aria-hidden="true"><span class="rot-w grad">planned</span></span><span class="sr">planned</span></span></span>
           <span class="ln"><span>in two minutes.</span></span>
         </h1>
         <p class="lead fade-in" style="animation-delay:.25s">Answer a few quick questions. Get a 7-day Indian diet plan that fits your body, goal and food rules, then track it day by day on your own dashboard.</p>
         <div class="ctas fade-in" style="animation-delay:.35s">
-          <a class="btn btn-primary" href="#quiz" id="heroCta">Build my plan <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-primary btn-split" href="#quiz" id="heroCta" data-split>Build my plan</a>
           <a class="btn btn-ghost" href="#recipes">Browse recipes</a>
         </div>
         <div class="trust fade-in" style="animation-delay:.45s">
@@ -349,9 +349,9 @@ html{scrollbar-color:#2d7a4c #114a32}
 
   <div class="wrap">
     <div class="stats">
-      <div class="card stat" data-reveal><b>210</b><span>recipes in the library</span></div>
-      <div class="card stat" data-reveal><b>105</b><span>Jain sattvic recipes</span></div>
-      <div class="card stat" data-reveal><b>7</b><span>day plans, varied daily</span></div>
+      <div class="card stat" data-reveal><b data-count="210">210</b><span>recipes in the library</span></div>
+      <div class="card stat" data-reveal><b data-count="105">105</b><span>Jain sattvic recipes</span></div>
+      <div class="card stat" data-reveal><b data-count="7">7</b><span>day plans, varied daily</span></div>
       <div class="card stat" data-reveal><b>0</b><span>accounts or passwords</span></div>
     </div>
   </div>
@@ -439,7 +439,7 @@ html{scrollbar-color:#2d7a4c #114a32}
       <span class="logo-tile" style="width:76px;height:76px;border-radius:22px;margin:0 auto 20px"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span>
       <h2>Ready when you are</h2>
       <p>It takes about two minutes. Nothing leaves your device.</p>
-      <a class="btn btn-primary" href="#quiz">Start the questionnaire <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-primary btn-split" href="#quiz" data-split>Start the questionnaire</a>
     </div>
   </div>
 </section>
@@ -773,13 +773,11 @@ textarea.code{width:100%;min-height:160px;font:13px/1.5 ui-monospace,Menlo,monos
 .toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:grid;gap:8px;justify-items:center;pointer-events:none;width:calc(100% - 32px)}
 .toast{padding:12px 20px;border-radius:var(--pill);font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;animation:fadeUp .3s var(--ease) both;max-width:100%}
 .toast .ico{color:var(--em)}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:95;width:100%;height:100%}
 /* Print: only the plan */
-@media print{.nav,.drawer,.foot,#confetti,.actions,.meal-acts,.days,.no-print{display:none!important}.view{display:none!important;padding:0}#v-plan{display:block!important}#planWrap::before{content:'PLANNED DIET';display:block;font:800 20px var(--display);letter-spacing:.12em;color:#165b3d;margin-bottom:8px}.card,.glass{box-shadow:none;backdrop-filter:none;background:#fff;border:1px solid #ddd}body{background:#fff;color:#000}}
+@media print{.face.back{display:none!important}.flip-in{transform:none!important}.nav,.drawer,.foot,.actions,.meal-acts,.days,.no-print{display:none!important}.view{display:none!important;padding:0}#v-plan{display:block!important}#planWrap::before{content:'PLANNED DIET';display:block;font:800 20px var(--display);letter-spacing:.12em;color:#165b3d;margin-bottom:8px}.card,.glass{box-shadow:none;backdrop-filter:none;background:#fff;border:1px solid #ddd}body{background:#fff;color:#000}}
 </style>
 <dialog class="modal" id="modal" aria-labelledby="mTitle"><div class="m-box"><button class="btn btn-ghost btn-icon m-close" id="mClose" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button><div id="mBody"></div></div></dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
 
 
 
@@ -869,6 +867,65 @@ input[type=range]{background:linear-gradient(90deg,#047857 var(--p,50%),#d6ebe1 
 .kbd-hint{font-size:13px;color:#a9d3bd}
 .kbd-hint kbd{font:600 12px var(--body);background:rgba(255,255,255,.12);border:1px solid rgba(167,243,208,.3);border-radius:6px;padding:1px 6px;color:#fff}
 @media (pointer:coarse){.kbd-hint{display:none}}
+</style>
+
+
+<!-- =====================================================================
+     MOTION LAYER (snappy & subtle, 150-350ms, transform/opacity only)
+     - Text Rotate (21st.dev): hero word cycles
+     - Split button (Jitter): label rolls, arrow pops out into its own circle
+     - Card Flip (Jitter): meal cards flip to show ingredients
+     - Session Complete (Jitter): "Day complete" stamp + ring/streak pulse
+     - Count-up numbers + live-rolling calorie total
+     All motion switches off under prefers-reduced-motion.
+     ===================================================================== -->
+<style>
+/* Text rotate */
+.hero h1 .ln{overflow:visible}
+.ln-rot{min-height:1.12em}
+.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;transition:width .3s cubic-bezier(.2,0,0,1);text-align:left}
+.rot-w{grid-area:1/1;white-space:nowrap;width:max-content;justify-self:center;transition:transform .32s cubic-bezier(.2,0,0,1),opacity .32s}
+.rot-w.in{transform:translateY(105%);opacity:0}
+.rot-w.out{transform:translateY(-105%);opacity:0}
+/* Split button */
+.btn-split{padding:0 6px 0 24px;gap:12px}
+.btn-split .roll{display:grid;overflow:hidden;height:1.4em;line-height:1.4em}
+.btn-split .roll span{grid-area:1/1;transition:transform .22s cubic-bezier(.2,0,0,1)}
+.btn-split .roll span+span{transform:translateY(110%)}
+.btn-split .bub{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);transition:transform .22s cubic-bezier(.2,0,0,1),background-color .22s}
+.btn-split .bub .ico{transition:transform .22s cubic-bezier(.2,0,0,1)}
+.btn-split:hover .roll span:first-child,.btn-split:focus-visible .roll span:first-child{transform:translateY(-110%)}
+.btn-split:hover .roll span+span,.btn-split:focus-visible .roll span+span{transform:none}
+.btn-split:hover .bub,.btn-split:focus-visible .bub{transform:translateX(10px);background:#fff;color:#047857}
+.btn-split:hover .bub .ico{transform:rotate(-45deg)}
+.btn-split:hover{padding-right:16px}
+.cta-band .btn-split .bub{background:#047857;color:#fff}
+.cta-band .btn-split:hover .bub{background:#165b3d;color:#fff}
+/* Card flip (meal cards) */
+.flip{display:grid;perspective:1200px;padding:0!important;border:0!important;background:none!important}
+.flip-in{display:grid;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.2,0,0,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.face.back{transform:rotateY(180deg);visibility:hidden;transition:visibility 0s .19s}
+.flip.on .face.back{visibility:visible;transition-delay:.19s}
+.flip.on .face.front{visibility:hidden;transition:visibility 0s .19s}
+.face.back h4{font-family:var(--display);font-size:18px}
+.face.back ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:#3f4f5f}
+.face.back .meta{font-size:13px;color:#4f5f72;font-weight:600}
+/* Session complete */
+.stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--pill);background:#047857;color:#fff;font-weight:700;font-size:13px}
+.stamp .ico{width:16px;height:16px;stroke-width:3}
+.celebrate .stamp{animation:stampIn .42s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes stampIn{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.celebrate .ring-wrap{animation:ringPop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ringPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.celebrate .streak-big .flame,.streak.bump .ico{animation:flameBump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes flameBump{0%{transform:scale(1)}35%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(1)}}
+/* tick feedback */
+.check .box{transition:background-color .15s,border-color .15s,transform .18s cubic-bezier(.34,1.56,.64,1)}
+.check[aria-checked=true] .box{transform:scale(1.08)}
+.check:active .box{transform:scale(.9)}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}.rot,.rot-w{transition:none}}
 </style>
 
 <!-- Scripts: data first, then the 3D scene (Three.js, lazy), then the app -->

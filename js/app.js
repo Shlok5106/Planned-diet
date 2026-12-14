@@ -6,7 +6,7 @@
    3. Recipe tagging + plan generator (7 days, portioned to your target)
    4. Router (#home, #quiz, #plan, #dashboard, #recipes, #history, #profile)
    5. Views: questionnaire, plan, dashboard, recipes, history, profile
-   6. Effects: reveal, tilt, magnetic buttons, parallax, counters, confetti
+   6. Motion: text rotate, split buttons, flip cards, day-complete stamp, count-up numbers
    ===================================================================== */
 {
 /* ---------- 1. Helpers & storage ---------- */
@@ -264,7 +264,9 @@ function renderHome() {
   const pick = DB.filter((_, i) => i % 13 === 0).slice(0, 12);
   $('#tryRow').innerHTML = pick.map(r => `<button class="try-chip" data-try="${esc(r.id)}"><i class="${r.isJain ? '' : 'nj'}" aria-hidden="true"></i>${esc(r.name)}</button>`).join('');
   $$('[data-try]').forEach(b => b.onclick = () => showRecipe(b.dataset.try));
-  if (S.plan) { $('#heroCta').innerHTML = `Open today's dashboard ${icon('arrow', 'arrow')}`; $('#heroCta').href = '#dashboard'; }
+  if (S.plan) { $('#heroCta').textContent = "Open today's dashboard"; $('#heroCta').href = '#dashboard'; }
+  splitButtons();
+  startRotate();
 }
 
 /* ===================== 5b. QUESTIONNAIRE ===================== */
@@ -375,7 +377,6 @@ function finishQuiz() {
     qi = 0; draft = null;
     location.hash = 'plan'; planDay = todayIdx();
     if (current === 'plan') route();
-    confetti();
     toast('Your plan is ready');
   }, steps.length * dt + 120);
 }
@@ -425,16 +426,34 @@ function renderPlan() {
 }
 function mealCard(s, x) {
   const r = byId(x.id); if (!r) return '';
-  return `<article class="card meal" data-reveal>
-    <div class="meal-top"><span class="slot"><i style="background:${s.color}"></i>${s.label}</span>${r.isJain ? '<span class="chip">Jain</span>' : ''}</div>
-    <h3>${esc(r.name)}</h3>
-    <div class="macro-row"><div><b>${x.kcal}</b><span>kcal</span></div><div><b>${x.protein}g</b><span>protein</span></div><div><b>${x.carbs}g</b><span>carbs</span></div><div><b>${x.fat}g</b><span>fat</span></div></div>
-    <div class="tags">${x.portion !== 1 ? `<span class="chip sun">${x.portion}× portion</span>` : ''}${r.tags.filter(t => !/jain|non-jain|breakfast|lunch|dinner|snack/i.test(t)).slice(0, 3).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>
-    <div class="meal-acts"><button class="btn btn-ghost btn-sm" data-recipe="${esc(r.id)}" data-portion="${x.portion}">View recipe</button><button class="btn btn-ghost btn-sm" data-swap="${s.k}">${icon('swap')} Swap</button></div>
+  // Card Flip: front = meal summary, back = ingredients (tap "Ingredients" to flip)
+  return `<article class="meal flip" data-reveal>
+   <div class="flip-in">
+    <div class="face front">
+      <div class="meal-top"><span class="slot"><i style="background:${s.color}"></i>${s.label}</span>${r.isJain ? '<span class="chip">Jain</span>' : ''}</div>
+      <h3>${esc(r.name)}</h3>
+      <div class="macro-row"><div><b>${x.kcal}</b><span>kcal</span></div><div><b>${x.protein}g</b><span>protein</span></div><div><b>${x.carbs}g</b><span>carbs</span></div><div><b>${x.fat}g</b><span>fat</span></div></div>
+      <div class="tags">${x.portion !== 1 ? `<span class="chip sun">${x.portion}× portion</span>` : ''}${r.tags.filter(t => !/jain|non-jain|breakfast|lunch|dinner|snack/i.test(t)).slice(0, 3).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>
+      <div class="meal-acts"><button class="btn btn-ghost btn-sm" data-flip aria-label="Show ingredients for ${esc(r.name)}">${icon('refresh')} Ingredients</button><button class="btn btn-ghost btn-sm" data-swap="${s.k}">${icon('swap')} Swap</button></div>
+    </div>
+    <div class="face back">
+      <div class="meal-top"><span class="slot"><i style="background:${s.color}"></i>${s.label} · ingredients</span>${x.portion !== 1 ? `<span class="chip sun">×${x.portion}</span>` : ''}</div>
+      <h4>${esc(r.name)}</h4>
+      <ul>${r.ingredients.slice(0, 7).map(i => `<li>${esc(i)}</li>`).join('')}${r.ingredients.length > 7 ? `<li>+${r.ingredients.length - 7} more</li>` : ''}</ul>
+      <span class="meta">${icon('clock')} Prep ${esc(r.prepTime)} · Cook ${esc(r.cookTime)}</span>
+      <div class="meal-acts"><button class="btn btn-primary btn-sm" data-recipe="${esc(r.id)}" data-portion="${x.portion}">Full recipe</button><button class="btn btn-ghost btn-sm" data-flip aria-label="Back to ${esc(r.name)} summary">Back</button></div>
+    </div>
+   </div>
   </article>`;
 }
 function bindMealActs(root, dIdx) {
   $$('[data-recipe]', root).forEach(b => b.onclick = () => showRecipe(b.dataset.recipe, +b.dataset.portion || 1));
+  $$('[data-flip]', root).forEach(b => b.onclick = () => {
+    const card = b.closest('.flip'), on = !card.classList.contains('on');
+    card.classList.toggle('on', on);
+    // move focus to the visible side so keyboard users stay oriented
+    setTimeout(() => $(on ? '.back [data-recipe]' : '.front [data-flip]', card).focus({ preventScroll: true }), REDUCED ? 20 : 260);
+  });
   $$('[data-swap]', root).forEach(b => b.onclick = () => showSwap(dIdx, b.dataset.swap));
 }
 function insights(P) {
@@ -521,6 +540,7 @@ function todayLog() {
   if (!S.logs[k]) S.logs[k] = { meals: {}, water: 0, extras: [], note: '', mood: '' };
   return S.logs[k];
 }
+let lastDash = null, celebrateNext = false;
 function renderDash() {
   const wrap = $('#dashWrap');
   if (!S.plan) return needPlan(wrap, 'Your dashboard is waiting');
@@ -530,6 +550,7 @@ function renderDash() {
   const pct = Math.round(eaten.kcal / m.target * 100), done = SLOTS.filter(s => log.meals[s.k]).length;
   const h = new Date().getHours(), hello = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
   const C = 2 * Math.PI * 90, over = eaten.kcal > m.target;
+  const prev = lastDash && lastDash.day === dayKey() ? lastDash : { off: C, kcal: 0, bars: [0, 0, 0], water: 0 };
   const st = streak();
   wrap.innerHTML = `
   <div class="page-head on-bg"><div><span class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</span><h2 id="dashTitle" style="margin-top:12px">${hello}${P.profile.name ? ', ' + esc(P.profile.name) : ''}</h2><p class="muted">${done === 4 ? 'All four meals done today. Great work.' : `${4 - done} meal${4 - done === 1 ? '' : 's'} to go today.`}</p></div>
@@ -537,20 +558,20 @@ function renderDash() {
   <div class="dash">
     <div class="card c-ring" data-reveal>
       <div class="c-title"><h3>Calories today</h3><span class="chip ${over ? 'sun' : ''}">${over ? 'Over target' : pct + '%'}</span></div>
-      <div class="ring-wrap"><svg viewBox="0 0 220 220" role="img" aria-label="${eaten.kcal} of ${m.target} kcal eaten"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--em)"/></linearGradient></defs><circle cx="110" cy="110" r="90" stroke="var(--tint)"/><circle class="fg" cx="110" cy="110" r="90" stroke="${over ? '#f59e0b' : 'url(#rg)'}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - Math.min(eaten.kcal / m.target, 1))}"/></svg>
-        <div class="ring-mid"><b>${eaten.kcal}</b><span>of ${m.target} kcal</span></div></div>
-      <div class="bars">${[['Protein', eaten.protein, m.macros.protein, 'var(--em)'], ['Carbs', eaten.carbs, m.macros.carbs, '#f59e0b'], ['Fat', eaten.fat, m.macros.fat, '#3b82f6']].map(([n, v, t, c]) =>
-        `<div><div class="bar-l">${n}<span>${v} / ${t} g</span></div><div class="bar"><i style="background:${c}" data-w="${Math.min(v / t * 100, 100)}"></i></div></div>`).join('')}</div>
+      <div class="ring-wrap"><svg viewBox="0 0 220 220" role="img" aria-label="${eaten.kcal} of ${m.target} kcal eaten"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mint)"/><stop offset="1" style="stop-color:var(--em)"/></linearGradient></defs><circle cx="110" cy="110" r="90" stroke="var(--tint)"/><circle class="fg" cx="110" cy="110" r="90" stroke="${over ? '#f59e0b' : 'url(#rg)'}" stroke-dasharray="${C}" stroke-dashoffset="${prev.off}" data-off="${C * (1 - Math.min(eaten.kcal / m.target, 1))}"/></svg>
+        <div class="ring-mid"><b id="kcalNow">${prev.kcal}</b><span>of ${m.target} kcal</span></div></div>
+      <div class="bars">${[['Protein', eaten.protein, m.macros.protein, 'var(--em)'], ['Carbs', eaten.carbs, m.macros.carbs, '#f59e0b'], ['Fat', eaten.fat, m.macros.fat, '#3b82f6']].map(([n, v, t, c], i) =>
+        `<div><div class="bar-l">${n}<span>${v} / ${t} g</span></div><div class="bar"><i style="background:${c};width:${prev.bars[i]}%" data-w="${Math.min(v / t * 100, 100)}"></i></div></div>`).join('')}</div>
     </div>
     <div class="card c-meals" data-reveal>
-      <div class="c-title"><h3>Today's meals · ${d.name}</h3><button class="btn btn-ghost btn-sm" id="allDone">${done === 4 ? 'Undo all' : 'Mark all done'}</button></div>
+      <div class="c-title"><h3>Today's meals · ${d.name}</h3>${done === 4 ? `<span class="stamp">${icon('check')} Day complete</span>` : ''}<button class="btn btn-ghost btn-sm" id="allDone">${done === 4 ? 'Undo all' : 'Mark all done'}</button></div>
       <div class="check-list">${SLOTS.map(s => { const x = d.meals[s.k], r = byId(x.id); return `
         <div style="display:flex;gap:8px;align-items:center"><button class="check" role="checkbox" aria-checked="${!!log.meals[s.k]}" data-k="${s.k}"><span class="box">${icon('check')}</span><span class="meta"><small style="color:${s.color}">${s.label}</small><span class="nm">${esc(r?.name)}</span></span><span class="kc">${x.kcal}<small> kcal</small></span></button>
         <button class="btn btn-ghost btn-icon" data-recipe="${esc(x.id)}" data-portion="${x.portion}" aria-label="Recipe for ${esc(r?.name)}">${icon('bowl')}</button><button class="btn btn-ghost btn-icon" data-swap="${s.k}" aria-label="Swap ${s.label}">${icon('swap')}</button></div>`; }).join('')}</div>
     </div>
     <div class="card c-water" data-reveal>
       <div class="c-title"><h3>Water</h3><span class="chip" style="background:rgba(59,130,246,.12);color:#1d4ed8">${icon('drop')} ${log.water * 250} ml</span></div>
-      <div class="water"><div class="glass-cup" aria-hidden="true"><div class="fill" data-h="${Math.min(log.water / m.water * 100, 100)}"></div></div>
+      <div class="water"><div class="glass-cup" aria-hidden="true"><div class="fill" style="height:${prev.water}%" data-h="${Math.min(log.water / m.water * 100, 100)}"></div></div>
         <div class="water-num"><b>${log.water}</b><span class="muted"> / ${m.water} glasses</span><div class="water-btns"><button class="btn btn-ghost btn-icon" id="wMinus" aria-label="Remove a glass">${icon('minus')}</button><button class="btn btn-primary btn-sm" id="wPlus">${icon('plus')} Glass</button></div></div></div>
     </div>
     <div class="card c-weight" data-reveal>
@@ -574,19 +595,26 @@ function renderDash() {
   </div>`;
 
   // animate ring + bars + water after paint
+  // animate from the previous values (not from zero) so ticking feels live
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const fg = $('.ring-wrap .fg', wrap); fg.style.strokeDashoffset = fg.dataset.off;
     $$('.bar i', wrap).forEach(b => b.style.width = b.dataset.w + '%');
     const f = $('.glass-cup .fill', wrap); f.style.height = f.dataset.h + '%';
   }));
+  countTo($('#kcalNow'), prev.kcal, eaten.kcal, 350);
+  lastDash = { day: dayKey(), off: C * (1 - Math.min(eaten.kcal / m.target, 1)), kcal: eaten.kcal,
+    bars: [eaten.protein / m.macros.protein, eaten.carbs / m.macros.carbs, eaten.fat / m.macros.fat].map(v => Math.min(v * 100, 100)),
+    water: Math.min(log.water / m.water * 100, 100) };
+  if (celebrateNext) { celebrateNext = false; wrap.classList.add('celebrate'); $('.streak').classList.add('bump'); setTimeout(() => { wrap.classList.remove('celebrate'); $('.streak').classList.remove('bump'); }, 700); }
   $$('.check', wrap).forEach(b => b.onclick = () => {
     const was = SLOTS.every(s => log.meals[s.k]);
     log.meals[b.dataset.k] = !log.meals[b.dataset.k]; save();
     const now = SLOTS.every(s => log.meals[s.k]);
+    celebrateNext = now && !was;
     renderDash(); bindEffects(true);
-    if (now && !was) { confetti(); toast('All meals done. Streak +1'); }
+    if (now && !was) toast('All meals done. Streak +1');
   });
-  $('#allDone').onclick = () => { const all = SLOTS.every(s => log.meals[s.k]); SLOTS.forEach(s => log.meals[s.k] = !all); save(); renderDash(); bindEffects(true); if (!all) { confetti(); toast('All meals done. Streak +1'); } };
+  $('#allDone').onclick = () => { const all = SLOTS.every(s => log.meals[s.k]); SLOTS.forEach(s => log.meals[s.k] = !all); save(); celebrateNext = !all; renderDash(); bindEffects(true); if (!all) toast('All meals done. Streak +1'); };
   bindMealActs(wrap, todayIdx());
   $('#wPlus').onclick = () => { log.water++; save(); renderDash(); bindEffects(true); if (log.water === m.water) toast('Water goal reached', 'drop'); };
   $('#wMinus').onclick = () => { log.water = Math.max(0, log.water - 1); save(); renderDash(); bindEffects(true); };
@@ -738,7 +766,50 @@ function renderProfile() {
 
 /* ===================== 6. EFFECTS (flat & instant) ===================== */
 // Content is visible immediately: no scroll-reveal delays, no tilt, no magnetic buttons.
-function bindEffects() { $$('[data-reveal]:not(.in)').forEach(el => el.classList.add('in')); }
+function bindEffects() {
+  $$('[data-reveal]:not(.in)').forEach(el => el.classList.add('in'));
+  // Count-up numbers when they come into view (600ms, once)
+  $$('[data-count]:not([data-cb])').forEach(el => {
+    el.dataset.cb = 1; const end = +el.dataset.count;
+    if (REDUCED || !end) return;
+    el.textContent = '0';
+    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ob.disconnect(); countTo(el, 0, end, 600); } });
+    ob.observe(el);
+  });
+}
+// Number roll used by counters and the live calorie total
+function countTo(el, from, to, ms) {
+  if (!el) return;
+  if (REDUCED || from === to) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const tick = t => { const k = Math.min((t - t0) / ms, 1); el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+// Split button (Jitter): duplicate the label for a vertical roll + arrow bubble
+function splitButtons() {
+  $$('[data-split]').forEach(b => {
+    const t = b.textContent.trim();
+    b.innerHTML = `<span class="roll"><span>${esc(t)}</span><span aria-hidden="true">${esc(t)}</span></span><span class="bub" aria-hidden="true">${icon('arrow')}</span>`;
+  });
+}
+// Text Rotate (21st.dev): hero word cycles every 2.4s; width eases to fit each word
+let rotTimer;
+function startRotate() {
+  const box = $('#rot'); if (!box || REDUCED || rotTimer) return;
+  const words = ['planned', 'balanced', 'Jain-friendly', 'protein-rich', 'portioned'];
+  let i = 0;
+  const fit = el => { box.style.width = el.getBoundingClientRect().width + 'px'; };
+  fit($('.rot-w', box));
+  if (document.fonts) document.fonts.ready.then(() => fit($('.rot-w:not(.out)', box))); // re-measure once Lora loads
+  rotTimer = setInterval(() => {
+    if (document.hidden || current !== 'home') return;
+    const old = $('.rot-w:not(.out)', box); i = (i + 1) % words.length;
+    const nw = document.createElement('span'); nw.className = 'rot-w grad in'; nw.textContent = words[i];
+    box.append(nw); fit(nw);
+    requestAnimationFrame(() => requestAnimationFrame(() => { nw.classList.remove('in'); old.classList.add('out'); }));
+    setTimeout(() => old.remove(), 360);
+  }, 2400);
+}
 
 // Keyboard shortcuts for speed: D dashboard, P plan, R recipes, H home, / search recipes
 addEventListener('keydown', e => {
@@ -748,20 +819,6 @@ addEventListener('keydown', e => {
   if (go && current !== 'quiz') { location.hash = go; e.preventDefault(); }
   if (e.key === '/') { e.preventDefault(); location.hash = 'recipes'; setTimeout(() => $('#rSearch').focus(), 0); }
 });
-
-// Confetti burst (brand colours) – used for "plan ready" and "all meals done"
-function confetti() {
-  if (REDUCED) return;
-  const c = $('#confetti'), x = c.getContext('2d'); c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; x.scale(devicePixelRatio, devicePixelRatio);
-  const cols = [cssVar('--mint'), cssVar('--em'), '#f59e0b', '#fde68a', cssVar('--brand'), '#ffffff'];
-  const ps = Array.from({ length: 90 }, () => ({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cols[Math.random() * cols.length | 0], a: Math.random() * 6, va: (Math.random() - .5) * .3 }));
-  const t0 = performance.now();
-  (function f(t) {
-    x.clearRect(0, 0, innerWidth, innerHeight);
-    ps.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
-    if (t - t0 < 1500) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight);
-  })(t0);
-}
 
 /* ---------- Boot ---------- */
 $('#yr').textContent = new Date().getFullYear();
