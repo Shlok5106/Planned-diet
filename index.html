@@ -395,6 +395,45 @@ html{scrollbar-color:#2d7a4c #114a32}
     </div>
   </section>
 
+  <!-- Founders: short intro to the two people behind the site -->
+  <section style="padding-bottom:clamp(56px,8vw,112px)" aria-labelledby="teamTitle">
+<style>
+.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:880px;margin:0 auto}
+@media (max-width:700px){.founders{grid-template-columns:1fr}}
+.founder{padding:28px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.founder .ini{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#165b3d;color:#fff;font:700 22px var(--display);letter-spacing:.02em}
+.founder h3{font-size:22px}
+.founder .role{display:inline-block;margin:6px 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#047857}
+.founder p{color:#3f4f5f;font-size:15px;line-height:1.55}
+.founder .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.founder .links a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:var(--pill);border:1px solid #cfe6db;text-decoration:none;font-weight:600;font-size:14px;color:#0f172a;transition:background-color var(--t),border-color var(--t)}
+.founder .links a:hover{background:#ecfdf5;border-color:#059669}
+</style>
+    <div class="wrap">
+      <div class="sec-head on-bg"><span class="eyebrow">The team</span><h2 id="teamTitle" style="margin-top:16px">Meet the founders</h2></div>
+      <div class="founders">
+        <article class="card founder">
+          <span class="ini" aria-hidden="true">SS</span>
+          <div>
+            <h3>Shlok Shah</h3>
+            <span class="role">Founder</span>
+            <p>B.Tech Computer Science student at Indus University, Ahmedabad. Builds full-stack (MERN) web apps and data-science projects, with internships at Radixweb and Pruthvi Infotech.</p>
+            <div class="links"><a href="https://github.com/Shlok5106" target="_blank" rel="noopener">GitHub</a></div>
+          </div>
+        </article>
+        <article class="card founder">
+          <span class="ini" aria-hidden="true">KS</span>
+          <div>
+            <h3>Khush Shah</h3>
+            <span class="role">Founder</span>
+            <p>B.Tech Computer Science student at Indus University, Ahmedabad. Web developer (HTML, CSS, JavaScript, React, Node.js) and Power BI dashboard builder, with an internship at Pruthvi Infotech.</p>
+            <div class="links"><a href="https://github.com/khush7107" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/khushshah2207" target="_blank" rel="noopener">LinkedIn</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
     <div class="cta-band" data-reveal>
       <span class="logo-tile" style="width:76px;height:76px;border-radius:22px;margin:0 auto 20px"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span>
@@ -706,7 +745,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 </style>
 <footer class="foot on-bg">
   <div class="wrap">
-    <span class="foot-brand"><span class="logo-tile"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span><span><b>PLANNED DIET</b><br>© <span id="yr"></span> · General guidance, not medical advice.</span></span>
+    <span class="foot-brand"><span class="logo-tile"><img src="assets/logo-mark.png" alt="" width="250" height="239"></span><span><b>PLANNED DIET</b><br>© <span id="yr"></span> · Founded by Shlok Shah &amp; Khush Shah · General guidance, not medical advice.</span></span>
     <span class="kbd-hint">Shortcuts: <kbd>D</kbd> dashboard · <kbd>P</kbd> plan · <kbd>R</kbd> recipes · <kbd>/</kbd> search</span>
     <nav aria-label="Footer"><a class="ulink" href="#quiz">Questionnaire</a><a class="ulink" href="#recipes">Recipes</a><a class="ulink" href="#profile">Your data</a></nav>
   </div>
