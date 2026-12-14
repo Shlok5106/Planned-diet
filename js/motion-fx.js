@@ -3,7 +3,7 @@
    Loaded with `defer` after app.js, so the app is usable instantly and
    this only enhances it. Everything works without it (offline, old
    browsers, reduced motion).
-   - Springs for presses, hovers, modals, toasts and reveals
+   - Springs for presses, 2px hover lifts, modals and toasts (all under 300ms)
    - Hero: word-by-word entrance + scroll-linked fade/scale (Apple style)
    - Scroll story: sticky step counter driven by which step is in view
    - Count-up numbers, ring draw-in, list staggers on every re-render
@@ -89,8 +89,8 @@
     if (FINE) {
       const lift = els.filter(el => el.matches('.r-card,.tile,.founder'));
       if (lift.length) M.hover(lift, el => {
-        M.animate(el, { y: -6 }, soft);
-        return () => M.animate(el, { y: 0 }, soft);
+        M.animate(el, { y: -2 }, snap);
+        return () => M.animate(el, { y: 0 }, snap);
       });
     }
   };
@@ -140,8 +140,7 @@
   FX.bind = (root = document) => {
     $$('[data-count]', root).forEach(countUp);
     bindPress(root);
-    $$('[data-fx="rise"],[data-fx="tile"]:not([data-fx-skip])', root).forEach(el => { if (!el.closest('[data-fx="stagger"]')) reveal(el); });
-    $$('[data-fx="stagger"]', root).forEach(staggerKids);
+    // Sections no longer fade up one by one (a generic tell); the hero entrance and scroll story carry the motion.
     animateLists(root);
     drawRings();
   };
@@ -149,7 +148,7 @@
   /* ---------- Page transitions ---------- */
   FX.view = el => {
     if (!el) return;
-    M.animate(el, { opacity: [0, 1], y: [10, 0] }, { duration: 0.24, ease });
+    M.animate(el, { opacity: [0.4, 1] }, { duration: 0.18, ease });
     armed = true; setTimeout(() => { armed = false; }, 500);
     requestAnimationFrame(() => { FX.bind(el); navTone(); });
   };

@@ -64,7 +64,8 @@ const Health = {
 /* ---------- 3. Recipes: tagging + plan generator ---------- */
 const RX = {
   nonveg: /chicken|fish|mutton|prawn|shrimp|(?<!soya )keema|lamb|crab|meat|machh|kingfish|surmai|pomfret|rohu|katla|bangda|mackerel|seafood|tuna|salmon/i,
-  egg: /\beggs?\b/i,
+  // egg dishes, also when 'egg' is not in the name; 'eggless' and 'eggplant' do not count
+  egg: /\beggs?\b|egg[- ]?whites?|omel+et+e?|\bakuri\b|\banda\b|(?<!eggless )mayo|eggitarian/i,
   dairy: /paneer|curd|dahi|ghee|milk|butter|cream|cheese|yog(h)?urt|khoya|lassi|raita|malai|chaas|kheer/i,
   nuts: /peanut|almond|cashew|walnut|pista|pistachio|\bnuts?\b|badam|kaju/i,
   gluten: /wheat|maida|roti|paratha|phulka|bread|toast|atta|suji|rava|semolina|sevai|vermicelli|pasta|bhatur|naan|kulcha|thepla|puri|chapati|dalia|daliya|barley/i,
@@ -286,7 +287,7 @@ function renderHome() {
   $$('[data-n]').forEach(el => { const v = { total: DB.length, veg: vegCount, jain: jainCount }[el.dataset.n]; el.textContent = v; if (el.dataset.count) el.dataset.count = v; });
   // a varied set of vegetarian dishes (Jain green dot, non-Jain orange dot); tap opens the recipe
   const pick = DB.filter(r => !r.nonveg && !r.egg).filter((_, i) => i % 15 === 3).slice(0, 14);
-  $('#tryRow').innerHTML = pick.map(r => `<button class="try-chip" data-try="${esc(r.id)}"><i class="${r.isJain ? '' : 'nj'}" aria-hidden="true"></i>${esc(r.name)}</button>`).join('');
+  $('#tryRow').innerHTML = pick.map(r => `<button class="try-chip" data-try="${esc(r.id)}"><span class="vm" aria-hidden="true"></span>${esc(r.name)}</button>`).join('');
   $$('[data-try]').forEach(b => b.onclick = () => showRecipe(b.dataset.try));
   if (S.plan) { $('#heroCta').textContent = "Open today's dashboard"; $('#heroCta').href = '#dashboard'; }
   startRotate();
@@ -489,7 +490,7 @@ function printSheetHTML() {
   <header class="ps-head">
     <img src="assets/logo-mark.png" alt="" width="250" height="239">
     <div><b>PLANNED DIET</b><span>planneddiet.online</span></div>
-    <div class="ps-title"><h1>${p.name ? esc(p.name) + "'s" : 'Your'} 7-day plan</h1><span>${esc(L.goal[p.goal])} · ${esc(L.diet[p.diet])} · made ${made}</span></div>
+    <div class="ps-title"><h1>${p.name ? esc(p.name) + "'s" : 'Your'} 7-day plan</h1><span>${esc(L.goal[p.goal])}, ${esc(L.diet[p.diet]).toLowerCase()}, made ${made}</span></div>
   </header>
   <section class="ps-stats">
     <div><span>Daily target</span><b>${m.target} kcal</b></div>
@@ -507,7 +508,7 @@ function printSheetHTML() {
   <section class="ps-notes"><h2>Why this plan</h2><ul>${insights(P).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     ${p.allergies?.length || p.dislikes?.length ? `<p>Avoids: ${esc([...(p.allergies || []), ...(p.dislikes || [])].join(', '))}</p>` : ''}</section>
   <section class="ps-groc"><h2>Grocery list · ${items.length} items</h2><ul>${items.map(([, it]) => `<li>${esc(it.name)}${it.n > 1 ? ` <span>×${it.n}</span>` : ''}</li>`).join('')}</ul></section>
-  <footer class="ps-foot">General guidance from standard formulas (Mifflin-St Jeor), not medical advice. If you have a health condition, are pregnant or under 18, check with a doctor or dietitian first. · Made with PLANNED DIET · planneddiet.online</footer>`;
+  <footer class="ps-foot">General guidance from standard formulas (Mifflin-St Jeor), not medical advice. If you have a health condition, are pregnant or under 18, check with a doctor or dietitian first. Made with PLANNED DIET, planneddiet.online</footer>`;
 }
 function printPlan() {
   if (!S.plan) return;
@@ -560,9 +561,9 @@ function showRecipe(id, f = 1) {
   const fav = S.favs.includes(id), a = art(r.category, r);
   openModal(`<div style="height:120px;border-radius:20px;display:grid;place-items:center;background:${a.bg};margin-bottom:20px" class="r-art">${a.svg}</div>
     <div class="tags" style="margin-bottom:12px"><span class="chip ${r.isJain ? '' : 'sun'}">${r.isJain ? 'Jain sattvic' : 'Non-Jain'}</span><span class="chip plain">${esc(r.category)}</span>${f !== 1 ? `<span class="chip sun">${f}× portion</span>` : ''}</div>
-    <h2 id="mTitle">${esc(r.name)}</h2>
+    <h2 id="mTitle"><span class="vm ${!r.nonveg && !r.egg ? '' : 'nv'}" role="img" aria-label="${!r.nonveg && !r.egg ? 'Vegetarian' : 'Non-vegetarian'}" style="margin-right:10px;vertical-align:4px"></span>${esc(r.name)}</h2>
     <div class="macro-row" style="margin-top:20px"><div><b>${Math.round(r.calories * f)}</b><span>kcal</span></div><div><b>${Math.round(r.protein * f)}g</b><span>protein</span></div><div><b>${Math.round(r.carbs * f)}g</b><span>carbs</span></div><div><b>${Math.round(r.fat * f)}g</b><span>fat</span></div></div>
-    <p class="muted" style="margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${icon('clock')} ${r.total} min total · Prep ${esc(r.prepTime)} · Cook ${esc(r.cookTime)} · <span class="chip plain">${r.difficulty}</span></p>
+    <p class="muted" style="margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${icon('clock')} ${r.total} min in total (prep ${esc(r.prepTime)}, cook ${esc(r.cookTime)}) <span class="chip plain">${r.difficulty}</span></p>
     <div class="m-sec"><h4>Ingredients${f !== 1 ? ` (multiply by ${f} for your portion)` : ''}</h4><ul>${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
     <div class="m-sec"><h4>Method</h4><ol>${r.instructions.map(i => `<li>${esc(i)}</li>`).join('')}</ol></div>
     ${r.nutritionTips ? `<div class="m-sec card" style="padding:16px;background:var(--tint);border:0"><b>Nutrition tip:</b> ${esc(r.nutritionTips)}</div>` : ''}
@@ -755,7 +756,7 @@ function drawWeight() {
 }
 
 /* ===================== 5e. RECIPES ===================== */
-const RF = { q: '', f: 'all', shown: 24, kcal: 'any', prot: 'any', time: 'any', diff: 'any', sort: 'default' };
+const RF = { q: '', f: 'all', dietSet: false, shown: 24, kcal: 'any', prot: 'any', time: 'any', diff: 'any', sort: 'default' };
 const FILTERS = [['all', 'All'], ['veg', 'Vegetarian'], ['jain', 'Jain sattvic'], ['nonjain', 'Non-Jain'], ['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['snack', 'Snacks'], ['dinner', 'Dinner'], ['dessert', 'Desserts'], ['beverage', 'Drinks'], ['protein', 'High protein'], ['lowcarb', 'Low carb'], ['favs', 'Favourites']];
 function recipeMatches() {
   const q = RF.q.trim().toLowerCase();
@@ -779,6 +780,10 @@ function recipeMatches() {
 }
 let recBuilt = false;
 function renderRecipes() {
+  // Vegetarian, Jain and vegan users start on vegetarian dishes only (they can still tap All)
+  const dietNow = S.plan && S.plan.profile && S.plan.profile.diet;
+  if (!RF.dietSet && ['vegetarian', 'jain', 'vegan'].includes(dietNow)) { RF.f = dietNow === 'jain' ? 'jain' : 'veg'; }
+  RF.dietSet = true;
   if (!recBuilt) {
     recBuilt = true;
     $('#rFilters').innerHTML = FILTERS.map(([k, t]) => `<button class="pick" data-f="${k}" aria-pressed="${RF.f === k}">${t}</button>`).join('');
@@ -790,11 +795,11 @@ function renderRecipes() {
 }
 function drawRecipes() {
   const list = recipeMatches(), show = list.slice(0, RF.shown);
-  $('#recSub').textContent = `${list.length} of ${DB.length} recipes · ${DB.filter(r => r.isJain).length} Jain sattvic`;
+  $('#recSub').textContent = `Showing ${list.length} of ${DB.length} recipes, ${DB.filter(r => r.isJain).length} of them Jain`;
   $('#rGrid').innerHTML = show.length ? show.map(r => { const a = art(r.category, r), fav = S.favs.includes(r.id), veg = !r.nonveg && !r.egg; return `
     <article class="card r-card" data-fx="card">
-      <div class="r-art ${a.photo ? 'photo' : ''}" style="background:${a.bg}">${a.svg}<span class="chip ${r.isJain ? '' : veg ? 'plain' : 'sun'}">${r.isJain ? 'Jain' : veg ? 'Veg' : 'Non-veg'}</span><button class="fav" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove from' : 'Save to'} favourites">${icon('heart')}</button></div>
-      <div class="r-body"><span class="r-meta">${esc(r.category)} · ${r.total} min · ${r.difficulty}</span><h3><a href="#recipes" data-open="${esc(r.id)}" style="text-decoration:none">${esc(r.name)}</a></h3>
+      <div class="r-art ${a.photo ? 'photo' : ''}" style="background:${a.bg}">${a.svg}${r.isJain ? '<span class="chip">Jain</span>' : ''}<span class="vm ${veg ? '' : 'nv'}" role="img" aria-label="${veg ? 'Vegetarian' : 'Non-vegetarian'}"></span><button class="fav" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove from' : 'Save to'} favourites">${icon('heart')}</button></div>
+      <div class="r-body"><span class="r-meta">${esc(r.category.charAt(0).toUpperCase() + r.category.slice(1))}, ${r.total} min, ${r.difficulty.toLowerCase()}</span><h3><a href="#recipes" data-open="${esc(r.id)}" style="text-decoration:none">${esc(r.name)}</a></h3>
       <div class="r-stats"><span><b>${r.calories}</b> kcal</span><span><b>${r.protein}g</b> protein</span><span><b>${r.carbs}g</b> carbs</span></div></div>
     </article>`; }).join('') : `<div class="empty" style="grid-column:1/-1"><div class="bubble">${icon('search')}</div><h3>No recipes match</h3><button class="btn btn-ghost" id="rReset">Clear filters</button></div>`;
   $('#rMore').innerHTML = list.length > RF.shown ? `<button class="btn btn-ghost" id="rLoad">Show more (${list.length - RF.shown} left)</button>` : '';
@@ -852,7 +857,7 @@ function renderProfile() {
     <button class="btn btn-primary" style="margin-top:24px" type="submit">Save & rebuild plan</button></form>` : ''}`;
   $('#bCopy').onclick = () => copyText(btoa(unescape(encodeURIComponent(JSON.stringify(S)))), 'Backup code copied');
   $('#bRestore').onclick = () => {
-    openModal(`<h2 id="mTitle">Restore a backup</h2><p class="muted" style="margin:8px 0 16px">Paste the backup code. It replaces everything on this device.</p><textarea class="code" id="bIn" placeholder="Paste code here"></textarea><div class="actions" style="margin-top:16px;justify-content:flex-end"><button class="btn btn-primary" id="bGo">Restore</button></div>`);
+    openModal(`<h2 id="mTitle">Restore a backup</h2><p class="muted" style="margin:8px 0 16px">Paste the backup code. It replaces everything on this device.</p><label for="bIn" class="sr">Backup code</label><textarea class="code" id="bIn" placeholder="Paste code here"></textarea><div class="actions" style="margin-top:16px;justify-content:flex-end"><button class="btn btn-primary" id="bGo">Restore</button></div>`);
     $('#bGo').onclick = () => { try { const data = JSON.parse(decodeURIComponent(escape(atob($('#bIn').value.trim())))); if (!data || typeof data !== 'object') throw 0; Object.assign(S, data); save(); closeModal(); toast('Backup restored'); route(); } catch (e) { toast('That code did not work', 'bolt'); } };
   };
   $('#bReset').onclick = () => confirmBox('Reset everything?', 'This deletes your profile, plans, logs and favourites from this browser.', 'Delete all', () => {
