@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PLANNED DIET – Indian diet planner</title>
-<meta name="claude:search" content="PLANNED DIET is a personalised Indian diet planner that runs fully in the browser with no login. A short questionnaire builds a 7-day meal plan from 295 Indian and international recipes, mostly vegetarian with Jain options, then a daily dashboard tracks meals, calories, water, weight and streaks. Apple-style product design: forest-green hero, light grey app pages with white cards, spring animations.">
+<meta name="claude:search" content="PLANNED DIET is a personalised Indian diet planner that runs fully in the browser with no login. A short questionnaire builds a 7-day meal plan from 351 Indian and continental recipes, mostly vegetarian with Jain options, then a daily dashboard tracks meals, calories, water, weight and streaks. Apple-style product design: forest-green hero, light grey app pages with white cards, spring animations.">
 <meta name="description" content="Personalised 7-day Indian diet plans with Jain options. No sign-up, saved on your device.">
 <link rel="canonical" href="https://planneddiet.online/">
 <!-- Share previews (WhatsApp, Instagram, LinkedIn, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PLANNED DIET">
 <meta property="og:title" content="PLANNED DIET – your week of Indian meals, planned in two minutes">
-<meta property="og:description" content="Answer a few questions and get a free 7-day Indian diet plan with 295 recipes (231 vegetarian), including Jain options. No sign-up.">
+<meta property="og:description" content="Answer a few questions and get a free 7-day Indian diet plan with 351 recipes (287 vegetarian), including Jain options. No sign-up.">
 <meta property="og:url" content="https://planneddiet.online/">
 <meta property="og:image" content="https://planneddiet.online/assets/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -362,7 +362,7 @@ html{scrollbar-color:#2d7a4c #114a32}
   <!-- Hero (green band) -->
   <div class="band-green on-bg">
     <div class="w hero">
-      <div class="brand-row" data-fx="rise"><span class="logo-tile"><img src="assets/logo-mark.png" alt="PLANNED DIET logo" width="250" height="239"></span><div><b>PLANNED DIET</b><span><span data-n="total">270</span> Indian recipes · Jain friendly</span></div></div>
+      <div class="brand-row" data-fx="rise"><span class="logo-tile"><img src="assets/logo-mark.png" alt="PLANNED DIET logo" width="250" height="239"></span><div><b>PLANNED DIET</b><span><span data-n="total">351</span> Indian recipes · Jain friendly</span></div></div>
       <h1 id="heroTitle">
         <span class="ln" data-fx="word">Your week of meals,</span>
         <span class="ln ln-rot"><span class="rot" id="rot" aria-hidden="true"><span class="rot-w grad">planned</span></span><span class="sr">planned</span></span>
@@ -374,9 +374,9 @@ html{scrollbar-color:#2d7a4c #114a32}
         <a class="link-more" href="#recipes">Browse recipes</a>
       </div>
       <div class="specs" data-fx="stagger">
-        <div><b data-count="270" data-n="total">270</b><span>recipes</span></div>
-        <div><b data-count="231" data-n="veg">231</b><span>vegetarian</span></div>
-        <div><b data-count="132" data-n="jain">132</b><span>Jain sattvic</span></div>
+        <div><b data-count="351" data-n="total">351</b><span>recipes</span></div>
+        <div><b data-count="287" data-n="veg">287</b><span>vegetarian</span></div>
+        <div><b data-count="153" data-n="jain">153</b><span>Jain sattvic</span></div>
         <div><b>0</b><span>sign-ups needed</span></div>
       </div>
     </div>
@@ -399,7 +399,7 @@ html{scrollbar-color:#2d7a4c #114a32}
         <article class="tile t-2 dark" data-fx="tile">
           <h3>Jain sattvic, built in.</h3>
           <p>No onion, garlic or root vegetables in any meal when you choose Jain.</p>
-          <div class="art"><div class="big-num" data-count="132" data-n="jain">132</div><p style="margin-top:6px">Jain recipes</p></div>
+          <div class="art"><div class="big-num" data-count="153" data-n="jain">153</div><p style="margin-top:6px">Jain recipes</p></div>
         </article>
         <article class="tile t-2" data-fx="tile">
           <h3>Swap any meal.</h3>
@@ -438,7 +438,7 @@ html{scrollbar-color:#2d7a4c #114a32}
   <!-- Recipe peek (green) -->
   <section class="band band-green on-bg" aria-labelledby="tryTitle">
     <div class="w center">
-      <div data-fx="rise"><p class="kicker">Recipe library</p><h2 class="h2" id="tryTitle"><span data-n="total">270</span> recipes.<br>Mostly vegetarian.</h2><p class="sub">Tap a dish to see ingredients, method and nutrition.</p></div>
+      <div data-fx="rise"><p class="kicker">Recipe library</p><h2 class="h2" id="tryTitle"><span data-n="total">351</span> recipes.<br>Mostly vegetarian.</h2><p class="sub">Tap a dish to see ingredients, method and nutrition.</p></div>
       <div class="try-row" id="tryRow" data-fx="stagger"></div>
       <p style="margin-top:36px"><a class="link-more" href="#recipes">See all recipes</a></p>
     </div>
@@ -811,7 +811,6 @@ textarea.code{width:100%;min-height:160px;font:13px/1.5 ui-monospace,Menlo,monos
 .toast{padding:12px 20px;border-radius:var(--pill);font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;animation:fadeUp .3s var(--ease) both;max-width:100%}
 .toast .ico{color:var(--em)}
 /* Print: only the plan */
-@media print{.face.back{display:none!important}.flip-in{transform:none!important}.nav,.drawer,.foot,.actions,.meal-acts,.days,.no-print{display:none!important}.view{display:none!important;padding:0}#v-plan{display:block!important}#planWrap::before{content:'PLANNED DIET';display:block;font:800 20px var(--display);letter-spacing:.12em;color:#165b3d;margin-bottom:8px}.card,.glass{box-shadow:none;backdrop-filter:none;background:#fff;border:1px solid #ddd}body{background:#fff;color:#000}}
 </style>
 <dialog class="modal" id="modal" aria-labelledby="mTitle"><div class="m-box"><button class="btn btn-ghost btn-icon m-close" id="mClose" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button><div id="mBody"></div></div></dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -955,11 +954,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;background:#
 
 /* ---------- Plan ---------- */
 .metric{border-radius:22px}
-.metric .big{color:var(--ink);font-weight:800;letter-spacing:-.03em;font-variant-numeric:normal}
+.metric .big{color:#047857;font-weight:800;letter-spacing:-.03em;font-variant-numeric:normal}
 .metric .big small{color:var(--mute)}
 .kv div{background:#f5f5f7;border-radius:14px}
 .kv b{font-weight:700;letter-spacing:-.01em}
-.days{gap:6px}
+.days{gap:4px;background:#e8e8ed;border-radius:18px;padding:4px;margin:0 0 12px;width:max-content;max-width:100%}
+.day{min-width:84px;padding:10px 14px}
 .day{background:#fff;border:0;border-radius:16px;transition:background-color .15s,color .15s}
 .day:hover{background:#f0f0f3;transform:none}
 .day[aria-selected=true]{background:#1d1d1f;color:#fff;box-shadow:none}
@@ -1061,7 +1061,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.36);-webkit-backdrop-filter:blur(8
 
 /* ---------- Hero word rotate ---------- */
 .ln-rot{min-height:1.04em}
-.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;transition:width .35s cubic-bezier(.2,.8,.2,1);text-align:left}
+.rot{display:inline-grid;vertical-align:bottom;overflow:visible;clip-path:inset(-.05em -1em -.12em -1em);padding-bottom:.08em;margin-bottom:-.08em;transition:width .35s cubic-bezier(.2,.8,.2,1);text-align:left}
 .rot-w{grid-area:1/1;white-space:nowrap;width:max-content;justify-self:center;color:#6ee7b7;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .rot-w.in{transform:translateY(105%);opacity:0}
 .rot-w.out{transform:translateY(-105%);opacity:0}
@@ -1075,13 +1075,54 @@ dialog.modal::backdrop{background:rgba(0,0,0,.36);-webkit-backdrop-filter:blur(8
 @keyframes flameBump{35%{transform:scale(1.25) rotate(-8deg)}}
 /* Motion starting states are set by JS only (content is visible without JS) */
 @media (prefers-reduced-motion:reduce){.flip-in,.rot,.rot-w{transition:none}}
-@media print{.face.back{display:none!important}.flip-in{transform:none!important}}
 </style>
 
+
+<!-- ======================= PRINT / PDF SHEET =======================
+     Filled by printPlan() and shown only when printing (A4, portrait). -->
+<style>
+#printSheet{display:none}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block;color:#1d1d1f;font:500 10.5pt/1.4 var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps-head{display:grid;grid-template-columns:auto auto 1fr;gap:10px 14px;align-items:center;padding-bottom:10px;border-bottom:2px solid #165b3d}
+  .ps-head img{width:38px;height:auto}
+  .ps-head b{display:block;font-weight:800;letter-spacing:.08em;font-size:10pt}
+  .ps-head span{font-size:8.5pt;color:#6e6e73}
+  .ps-title{text-align:right}
+  .ps-title h1{font-size:18pt;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0}
+  .ps-stats{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+  .ps-stats div{background:#f2f7f4;border-radius:8px;padding:7px 8px}
+  .ps-stats span{display:block;font-size:7.5pt;color:#6e6e73;font-weight:600}
+  .ps-stats b{font-size:10pt;font-weight:800;color:#0b3d27}
+  .ps-week{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt}
+  .ps-week th,.ps-week td{border-bottom:1px solid #e3e3e8;padding:6px 6px;vertical-align:top;text-align:left}
+  .ps-week thead th{background:#165b3d;color:#fff;font-size:8pt;font-weight:700;letter-spacing:.03em}
+  .ps-week thead th:first-child{border-radius:6px 0 0 0}.ps-week thead th:last-child{border-radius:0 6px 0 0}
+  .ps-week tbody th{width:13%;font-weight:800;color:#0b3d27}
+  .ps-week td b{display:block;font-weight:700;line-height:1.25}
+  .ps-week td span{display:block;color:#6e6e73;font-size:7.5pt;margin-top:2px}
+  .ps-week .ps-tot{width:11%;background:#f7f7f9}
+  .ps-week tr{break-inside:avoid}
+  .ps-notes,.ps-groc{margin-top:12px;break-inside:avoid}
+  .ps-notes h2,.ps-groc h2{font-size:11pt;font-weight:800;margin:0 0 5px;color:#0b3d27}
+  .ps-notes ul{margin:0;padding-left:16px;font-size:8.5pt;color:#3a3a3c}
+  .ps-notes p{font-size:8.5pt;margin-top:4px}
+  .ps-groc ul{columns:4;column-gap:14px;margin:0;padding:0;list-style:none;font-size:8.5pt}
+  .ps-groc li{break-inside:avoid;padding:2px 0 2px 14px;position:relative}
+  .ps-groc li::before{content:"";position:absolute;left:0;top:5px;width:8px;height:8px;border:1.2px solid #8e8e93;border-radius:2px}
+  .ps-groc li span{color:#8e8e93}
+  .ps-foot{margin-top:12px;padding-top:8px;border-top:1px solid #e3e3e8;font-size:7.5pt;color:#8e8e93}
+}
+</style>
+<div id="printSheet" aria-hidden="true"></div>
 <!-- Scripts: data first, then the 3D scene (Three.js, lazy), then the app -->
 <script src="js/recipes.js"></script>
 <script src="js/recipes-veg.js"></script>
 <script src="js/recipes-world.js"></script>
+<script src="js/recipes-more.js"></script>
 <script src="js/recipe-images.js"></script>
 <script src="js/app.js"></script>
 <!-- Motion (motion.dev) loads after the app is already usable, then enhances it -->

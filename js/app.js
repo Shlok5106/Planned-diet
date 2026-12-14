@@ -444,7 +444,7 @@ function renderPlan() {
   bindMealActs(wrap, planDay);
   $('#pGrocery').onclick = showGrocery;
   $('#pCopy').onclick = () => copyText(planText(), 'Plan copied');
-  $('#pPrint').onclick = () => { try { window.print(); } catch (e) { toast('Printing is blocked here. Use Copy instead.', 'bolt'); } };
+  $('#pPrint').onclick = printPlan;
   $('#pRegen').onclick = () => confirmBox('Make a new mix?', 'Same targets and food rules, different dishes. Your current plan stays in History.', 'Make new mix', () => { setPlan(generatePlan(S.plan.profile)); renderPlan(); bindEffects(); toast('Fresh plan ready'); }, false);
 }
 function mealCard(s, x) {
@@ -478,6 +478,50 @@ function bindMealActs(root, dIdx) {
     setTimeout(() => $(on ? '.back [data-recipe]' : '.front [data-flip]', card).focus({ preventScroll: true }), REDUCED ? 20 : 260);
   });
   $$('[data-swap]', root).forEach(b => b.onclick = () => showSwap(dIdx, b.dataset.swap));
+}
+/* ---------- Print / Save as PDF: a clean A4 sheet (targets, full week, grocery list) ---------- */
+function printSheetHTML() {
+  const P = S.plan, m = P.metrics, p = P.profile;
+  const made = new Date(P.created).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  const cell = x => { const r = byId(x.id); return `<td><b>${esc(r ? r.name : '—')}</b><span>${x.kcal} kcal · ${x.protein} g protein${x.portion !== 1 ? ` · ${x.portion}×` : ''}</span></td>`; };
+  const items = groceryItems();
+  return `
+  <header class="ps-head">
+    <img src="assets/logo-mark.png" alt="" width="250" height="239">
+    <div><b>PLANNED DIET</b><span>planneddiet.online</span></div>
+    <div class="ps-title"><h1>${p.name ? esc(p.name) + "'s" : 'Your'} 7-day plan</h1><span>${esc(L.goal[p.goal])} · ${esc(L.diet[p.diet])} · made ${made}</span></div>
+  </header>
+  <section class="ps-stats">
+    <div><span>Daily target</span><b>${m.target} kcal</b></div>
+    <div><span>Protein</span><b>${m.macros.protein} g</b></div>
+    <div><span>Carbs</span><b>${m.macros.carbs} g</b></div>
+    <div><span>Fat</span><b>${m.macros.fat} g</b></div>
+    <div><span>BMI · ${esc(m.bmi.category.replace(' range', ''))}</span><b>${m.bmi.value}</b></div>
+    <div><span>BMR / TDEE</span><b>${m.bmr} / ${m.tdee}</b></div>
+    <div><span>Water</span><b>${m.water} glasses</b></div>
+  </section>
+  <table class="ps-week">
+    <thead><tr><th>Day</th>${SLOTS.map(s => `<th>${s.label}</th>`).join('')}<th>Total</th></tr></thead>
+    <tbody>${P.days.map(d => { const t = dayTotals(d); return `<tr><th>${d.name}</th>${SLOTS.map(s => cell(d.meals[s.k])).join('')}<td class="ps-tot"><b>${t.kcal}</b><span>kcal · ${t.protein} g P</span></td></tr>`; }).join('')}</tbody>
+  </table>
+  <section class="ps-notes"><h2>Why this plan</h2><ul>${insights(P).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${p.allergies?.length || p.dislikes?.length ? `<p>Avoids: ${esc([...(p.allergies || []), ...(p.dislikes || [])].join(', '))}</p>` : ''}</section>
+  <section class="ps-groc"><h2>Grocery list · ${items.length} items</h2><ul>${items.map(([, it]) => `<li>${esc(it.name)}${it.n > 1 ? ` <span>×${it.n}</span>` : ''}</li>`).join('')}</ul></section>
+  <footer class="ps-foot">General guidance from standard formulas (Mifflin-St Jeor), not medical advice. If you have a health condition, are pregnant or under 18, check with a doctor or dietitian first. · Made with PLANNED DIET · planneddiet.online</footer>`;
+}
+function printPlan() {
+  if (!S.plan) return;
+  $('#printSheet').innerHTML = printSheetHTML();
+  let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) {
+    // Embedded previews (like the Claude preview) block the print dialog; the live site prints normally.
+    toast('Printing is blocked in this preview. It works on your live site. Copy is ready instead.', 'print');
+    copyText(planText(), 'Plan copied');
+    return;
+  }
+  const img = $('#printSheet img');
+  const go = () => { try { window.print(); } catch (e) { toast('Your browser blocked printing. Use Copy instead.', 'bolt'); } };
+  img && !img.complete ? (img.onload = img.onerror = go) : go();
 }
 function insights(P) {
   const p = P.profile, m = P.metrics, out = [];
@@ -562,8 +606,8 @@ function showSwap(dIdx, slot) {
     save(); closeModal(); render[current](); bindEffects(); toast('Meal swapped');
   });
 }
-function showGrocery() {
-  // Merge ingredients across the week: "Name - qty" → name with list of quantities
+// Merge ingredients across the week: "Name - qty" → name with list of quantities
+function groceryItems() {
   const map = new Map();
   S.plan.days.forEach(d => SLOTS.forEach(s => {
     const r = byId(d.meals[s.k].id); if (!r) return;
@@ -574,7 +618,10 @@ function showGrocery() {
       const it = map.get(key); it.n++; if (q.length) it.qty.push(q.join(' - '));
     });
   }));
-  const items = [...map.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name));
+  return [...map.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name));
+}
+function showGrocery() {
+  const items = groceryItems();
   openModal(`<h2 id="mTitle">Grocery list for the week</h2><p class="muted" style="margin:8px 0 20px">${items.length} items from your 28 meals. Tick as you shop; it's remembered.</p>
     <div class="grocery">${items.map(([k, it]) => `<label class="g-item ${S.grocery[k] ? 'got' : ''}"><input type="checkbox" data-k="${esc(k)}" ${S.grocery[k] ? 'checked' : ''}><span>${esc(it.name)}<small>${it.n > 1 ? `used ${it.n}× ` : ''}${esc([...new Set(it.qty)].slice(0, 2).join(', '))}</small></span></label>`).join('')}</div>
     <div class="actions" style="margin-top:24px"><button class="btn btn-primary" id="gCopy">${icon('copy')} Copy list</button></div>`);
@@ -840,7 +887,7 @@ function startRotate() {
   const box = $('#rot'); if (!box || REDUCED || rotTimer) return;
   const words = ['planned', 'balanced', 'Jain-friendly', 'protein-rich', 'portioned'];
   let i = 0;
-  const fit = el => { box.style.width = el.getBoundingClientRect().width + 'px'; };
+  const fit = el => { box.style.width = Math.ceil(el.offsetWidth + 2) + 'px'; };
   fit($('.rot-w', box));
   if (document.fonts) document.fonts.ready.then(() => fit($('.rot-w:not(.out)', box))); // re-measure once Lora loads
   rotTimer = setInterval(() => {

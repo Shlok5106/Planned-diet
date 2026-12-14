@@ -8,6 +8,7 @@ Static website: no server, no login, no database. Upload this whole folder as it
 - js/recipes.js – original 210-recipe library
 - js/recipes-veg.js – 60 extra vegetarian recipes (27 Jain)
 - js/recipes-world.js – 25 international & high-protein vegetarian recipes
+- js/recipes-more.js – 40 more Indian + 16 continental recipes
 - js/recipe-images.js – optional recipe photos (see below)
 - js/motion-fx.js – animations and interactions built on Motion (motion.dev)
 - assets/logo-mark.png – logo · assets/og-image.jpg – share preview (WhatsApp, Instagram, LinkedIn)
