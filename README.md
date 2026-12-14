@@ -5,7 +5,11 @@ Static website: no server, no login, no database. Upload this whole folder as it
 ## Files
 - index.html – the website (layout + styles)
 - js/app.js – questionnaire, plan generator, dashboard, recipes, history, profile
-- js/recipes.js – 210-recipe library
+- js/recipes.js – original 210-recipe library
+- js/recipes-veg.js – 60 extra vegetarian recipes (27 Jain)
+- js/recipes-world.js – 25 international & high-protein vegetarian recipes
+- js/recipe-images.js – optional recipe photos (see below)
+- js/motion-fx.js – animations and interactions built on Motion (motion.dev)
 - assets/logo-mark.png – logo · assets/og-image.jpg – share preview (WhatsApp, Instagram, LinkedIn)
 - CNAME – tells GitHub Pages your domain is planneddiet.online
 - robots.txt, sitemap.xml – help Google find the site
@@ -29,3 +33,8 @@ Static website: no server, no login, no database. Upload this whole folder as it
 5. When the DNS check is green, tick "Enforce HTTPS".
 
 User data (plans, streaks, logs) is stored only in each visitor's browser.
+
+## Recipe photos (optional)
+Put a photo in assets/recipes/ (JPG/WebP, ~800x600, under 150 KB) and add a line to js/recipe-images.js:
+  rec_veg_001: 'assets/recipes/pesarattu.jpg',
+Recipes without a photo show their illustrated plate.
