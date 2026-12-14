@@ -174,9 +174,10 @@
     M.animate(words, { opacity: [0, 1], y: [40, 0], filter: ['blur(6px)', 'blur(0px)'] }, { ...soft, delay: M.stagger(0.04) });
     const rot = $('#rot'); if (rot) M.animate(rot, { opacity: [0, 1], y: [40, 0] }, { ...soft, delay: 0.16 });
   }
-  const hero = $('#v-home .hero');
-  if (hero && M.scroll) {
-    M.scroll(M.animate(hero, { opacity: [1, 0.15], scale: [1, 0.94], y: [0, 60] }, { ease: 'linear' }),
+  // Only the headline drifts back on scroll; the buttons stay fully bright
+  const heroHead = $('#heroTitle');
+  if (heroHead && M.scroll) {
+    M.scroll(M.animate(heroHead, { opacity: [1, 0.35], scale: [1, 0.95], y: [0, 40] }, { ease: 'linear' }),
       { target: heroBand, offset: ['start start', 'end start'] });
   }
 
