@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PLANNED DIET – Indian diet planner</title>
-<meta name="claude:search" content="PLANNED DIET is a personalised Indian diet planner that runs fully in the browser with no login. A short questionnaire builds a 7-day meal plan from 351 Indian and continental recipes, mostly vegetarian with Jain options, then a daily dashboard tracks meals, calories, water, weight and streaks. Apple-style product design: forest-green hero, light grey app pages with white cards, spring animations.">
+<meta name="claude:search" content="PLANNED DIET is a personalised Indian diet planner that runs fully in the browser with no login. A short questionnaire builds a 7-day meal plan from 411 Indian and world recipes, mostly vegetarian with Jain options, then a daily dashboard tracks meals, calories, water, weight and streaks. Apple-style product design: forest-green hero, light grey app pages with white cards, spring animations.">
 <meta name="description" content="Personalised 7-day Indian diet plans with Jain options. No sign-up, saved on your device.">
 <link rel="canonical" href="https://planneddiet.online/">
 <!-- Share previews (WhatsApp, Instagram, LinkedIn, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PLANNED DIET">
 <meta property="og:title" content="PLANNED DIET – your week of Indian meals, planned in two minutes">
-<meta property="og:description" content="Answer a few questions and get a free 7-day Indian diet plan with 351 recipes (287 vegetarian), including Jain options. No sign-up.">
+<meta property="og:description" content="Answer a few questions and get a free 7-day Indian diet plan with 411 recipes (347 vegetarian), including Jain options. No sign-up.">
 <meta property="og:url" content="https://planneddiet.online/">
 <meta property="og:image" content="https://planneddiet.online/assets/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -364,7 +364,7 @@ html{scrollbar-color:#2d7a4c #114a32}
   <!-- Hero (green band) -->
   <div class="band-green on-bg">
     <div class="w hero">
-      <div class="brand-row" data-fx="rise"><span class="logo-tile"><img src="assets/logo-mark.png" alt="PLANNED DIET logo" width="250" height="239"></span><div><b>PLANNED DIET</b><span><span data-n="total">351</span> Indian recipes, Jain friendly</span></div></div>
+      <div class="brand-row" data-fx="rise"><span class="logo-tile"><img src="assets/logo-mark.png" alt="PLANNED DIET logo" width="250" height="239"></span><div><b>PLANNED DIET</b><span><span data-n="total">411</span> Indian &amp; world recipes, Jain friendly</span></div></div>
       <h1 id="heroTitle">
         <span class="ln" data-fx="word">Your week of meals,</span>
         <span class="ln ln-rot"><span class="rot" id="rot" aria-hidden="true"><span class="rot-w grad">planned</span></span><span class="sr">planned</span></span>
@@ -375,7 +375,7 @@ html{scrollbar-color:#2d7a4c #114a32}
         <a class="btn-hero" href="#quiz" id="heroCta">Build my plan</a>
         <a class="link-more" href="#recipes">Browse recipes</a>
       </div>
-      <p class="specline"><b data-count="351" data-n="total">351</b> recipes, <b data-count="287" data-n="veg">287</b> of them vegetarian and <b data-count="153" data-n="jain">153</b> Jain. No sign-up, nothing leaves your phone.</p>
+      <p class="specline"><b data-count="411" data-n="total">411</b> recipes, <b data-count="347" data-n="veg">347</b> of them vegetarian and <b data-count="172" data-n="jain">172</b> Jain. No sign-up, nothing leaves your phone.</p>
     </div>
   </div>
 
@@ -396,7 +396,7 @@ html{scrollbar-color:#2d7a4c #114a32}
         <article class="tile t-2 dark" data-fx="tile">
           <h3>Jain sattvic, built in.</h3>
           <p>No onion, garlic or root vegetables in any meal when you choose Jain.</p>
-          <div class="art"><div class="big-num" data-count="153" data-n="jain">153</div><p style="margin-top:6px">Jain recipes</p></div>
+          <div class="art"><div class="big-num" data-count="172" data-n="jain">172</div><p style="margin-top:6px">Jain recipes</p></div>
         </article>
         <article class="tile t-2" data-fx="tile">
           <h3>Swap any meal.</h3>
@@ -435,7 +435,7 @@ html{scrollbar-color:#2d7a4c #114a32}
   <!-- Recipe peek (green) -->
   <section class="band band-green on-bg" aria-labelledby="tryTitle">
     <div class="w center">
-      <div data-fx="rise"><h2 class="h2" id="tryTitle"><span data-n="total">351</span> recipes.<br>Mostly vegetarian.</h2><p class="sub">Tap a dish to see ingredients, method and nutrition.</p></div>
+      <div data-fx="rise"><h2 class="h2" id="tryTitle"><span data-n="total">411</span> recipes.<br>Mostly vegetarian.</h2><p class="sub">Tap a dish to see ingredients, method and nutrition.</p></div>
       <div class="try-row" id="tryRow" data-fx="stagger"></div>
       <p style="margin-top:36px"><a class="link-more" href="#recipes">See all recipes</a></p>
     </div>
@@ -1177,6 +1177,7 @@ dialog.modal::backdrop{background:rgba(0,0,0,.36);-webkit-backdrop-filter:blur(8
 <script src="js/recipes-veg.js"></script>
 <script src="js/recipes-world.js"></script>
 <script src="js/recipes-more.js"></script>
+<script src="js/recipes-globe.js"></script>
 <script src="js/recipe-images.js"></script>
 <script src="js/app.js"></script>
 <!-- Motion (motion.dev) loads after the app is already usable, then enhances it -->
