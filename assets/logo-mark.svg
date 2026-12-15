@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g stroke="#165b3d" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- D: left stem, top bar and the big bowl -->
+    <path d="M9 7.5V56.5"/>
+    <path d="M7 9.6H33a17.4 17.4 0 0 1 0 34.8"/>
+    <!-- P stem coming down from the top bar into the sprout -->
+    <path d="M21 9.6V20c0 6 3.2 9.5 6.5 13.2C31.4 37.6 33 41 33 46.5c0 5.2-3.9 10-10.5 10H7"/>
+    <!-- left leaf (outline) -->
+    <path d="M26.8 34.6C23 28.6 16.8 26.6 11 28.2c3.4 6 9.4 8.6 15.8 6.4Z" stroke-width="3.4"/>
+  </g>
+  <!-- right leaf (filled, leaf green) -->
+  <path d="M27.2 36.2c-.6-8.4 5.2-15 15.4-16.4 1 9.6-5 16.2-15.4 16.4Z" fill="#2f8a5a"/>
+  <path d="M28.6 35c3.4-3.6 6.6-7 10.6-11.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

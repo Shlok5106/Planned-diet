@@ -1,12 +1,12 @@
 /* =====================================================================
-   PLANNED DIET – app logic (no server, no login)
+   Planned Diet – app logic (no server, no login)
    ---------------------------------------------------------------------
    1. Helpers & storage (localStorage, with an in-memory fallback)
    2. Health maths (BMI, BMR, TDEE, macros)  – same formulas as before
    3. Recipe tagging + plan generator (7 days, portioned to your target)
    4. Router (#home, #quiz, #plan, #dashboard, #recipes, #history, #profile)
    5. Views: questionnaire, plan, dashboard, recipes, history, profile
-   6. Motion: text rotate, split buttons, flip cards, day-complete stamp, count-up numbers
+   6. Motion lives in js/fx.js (GSAP + ScrollTrigger + Lenis); this file only calls FX.view/bind/celebrate
    ===================================================================== */
 {
 /* ---------- 1. Helpers & storage ---------- */
@@ -280,6 +280,8 @@ async function copyText(text, label = 'Copied') {
 
 /* ===================== 5a. HOME ===================== */
 let homeBuilt = false;
+// Read-only hooks for the home page demos in js/fx.js (no app logic changes)
+window.PD = { get DB() { return DB; }, showRecipe: id => showRecipe(id) };
 function renderHome() {
   if (homeBuilt) return; homeBuilt = true;
   // real library counts (they grow automatically when recipes are added)
@@ -290,7 +292,6 @@ function renderHome() {
   $('#tryRow').innerHTML = pick.map(r => `<button class="try-chip" data-try="${esc(r.id)}"><span class="vm" aria-hidden="true"></span>${esc(r.name)}</button>`).join('');
   $$('[data-try]').forEach(b => b.onclick = () => showRecipe(b.dataset.try));
   if (S.plan) { $('#heroCta').textContent = "Open today's dashboard"; $('#heroCta').href = '#dashboard'; }
-  startRotate();
 }
 
 /* ===================== 5b. QUESTIONNAIRE ===================== */
@@ -317,7 +318,7 @@ function renderQuiz() {
   $('#qHint').textContent = st.hint || '';
   $('#qHint').hidden = !st.hint;
   $('#qPrev').style.visibility = qi === 0 ? 'hidden' : 'visible';
-  $('#qNext').innerHTML = st.type === 'review' ? `Create my plan ${icon('arrow', 'arrow')}` : `${st.optional && isEmpty(st) ? 'Skip' : 'Continue'} ${icon('arrow', 'arrow')}`;
+  $('#qNext').textContent = st.type === 'review' ? 'Create my plan' : (st.optional && isEmpty(st) ? 'Skip' : 'Continue');
   const body = $('#qBody');
   body.className = 'q-body' + (qDir < 0 ? ' back' : '');
   void body.offsetWidth; // restart the slide animation
@@ -422,7 +423,7 @@ function renderPlan() {
   const P = S.plan, m = P.metrics, d = P.days[planDay], t = dayTotals(d);
   const avg = Math.round(P.days.reduce((a, x) => a + dayTotals(x).kcal, 0) / 7);
   wrap.innerHTML = `
-  <div class="page-head"><div><span class="eyebrow">${esc(L.goal[P.profile.goal])} · ${esc(L.diet[P.profile.diet])}</span><h2 id="planTitle" style="margin-top:12px">${P.profile.name ? esc(P.profile.name) + "'s" : 'Your'} 7-day plan</h2><p class="muted">Made ${new Date(P.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}. Portions are scaled so each day lands near ${m.target} kcal.</p></div>
+  <div class="page-head"><div><span class="eyebrow">${esc(L.goal[P.profile.goal])}, ${esc(L.diet[P.profile.diet]).toLowerCase()}</span><h2 id="planTitle" style="margin-top:12px">${P.profile.name ? esc(P.profile.name) + "'s" : 'Your'} 7-day plan</h2><p class="muted">Made ${new Date(P.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}. Portions are scaled so each day lands near ${m.target} kcal.</p></div>
     <div class="actions"><a class="btn btn-primary btn-sm" href="#dashboard">${icon('calendar')} Today's dashboard</a><button class="btn btn-ghost btn-sm" id="pGrocery">${icon('cart')} Grocery list</button><button class="btn btn-ghost btn-sm" id="pCopy">${icon('copy')} Copy</button><button class="btn btn-ghost btn-sm" id="pPrint">${icon('print')} Print / PDF</button><button class="btn btn-ghost btn-sm" id="pRegen">${icon('refresh')} New mix</button></div></div>
 
   <div class="metrics">
@@ -488,8 +489,8 @@ function printSheetHTML() {
   const items = groceryItems();
   return `
   <header class="ps-head">
-    <img src="assets/logo-mark.png" alt="" width="250" height="239">
-    <div><b>PLANNED DIET</b><span>planneddiet.online</span></div>
+    <svg class="pd-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#pd-mark"/></svg>
+    <div><b>Planned <i>Diet</i></b><span>Nutrition &amp; planning, planneddiet.online</span></div>
     <div class="ps-title"><h1>${p.name ? esc(p.name) + "'s" : 'Your'} 7-day plan</h1><span>${esc(L.goal[p.goal])}, ${esc(L.diet[p.diet]).toLowerCase()}, made ${made}</span></div>
   </header>
   <section class="ps-stats">
@@ -508,7 +509,7 @@ function printSheetHTML() {
   <section class="ps-notes"><h2>Why this plan</h2><ul>${insights(P).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     ${p.allergies?.length || p.dislikes?.length ? `<p>Avoids: ${esc([...(p.allergies || []), ...(p.dislikes || [])].join(', '))}</p>` : ''}</section>
   <section class="ps-groc"><h2>Grocery list · ${items.length} items</h2><ul>${items.map(([, it]) => `<li>${esc(it.name)}${it.n > 1 ? ` <span>×${it.n}</span>` : ''}</li>`).join('')}</ul></section>
-  <footer class="ps-foot">General guidance from standard formulas (Mifflin-St Jeor), not medical advice. If you have a health condition, are pregnant or under 18, check with a doctor or dietitian first. Made with PLANNED DIET, planneddiet.online</footer>`;
+  <footer class="ps-foot">General guidance from standard formulas (Mifflin-St Jeor), not medical advice. If you have a health condition, are pregnant or under 18, check with a doctor or dietitian first. Made with Planned Diet, planneddiet.online</footer>`;
 }
 function printPlan() {
   if (!S.plan) return;
@@ -535,7 +536,7 @@ function insights(P) {
 }
 function planText() {
   const P = S.plan;
-  return `PLANNED DIET – 7-day plan (${P.metrics.target} kcal/day)\n\n` + P.days.map(d => `${d.name.toUpperCase()} (${dayTotals(d).kcal} kcal)\n` + SLOTS.map(s => { const x = d.meals[s.k]; return `  ${s.label}: ${byId(x.id)?.name}${x.portion !== 1 ? ` (${x.portion}×)` : ''} – ${x.kcal} kcal`; }).join('\n')).join('\n\n');
+  return `Planned Diet – 7-day plan (${P.metrics.target} kcal/day)\n\n` + P.days.map(d => `${d.name.toUpperCase()} (${dayTotals(d).kcal} kcal)\n` + SLOTS.map(s => { const x = d.meals[s.k]; return `  ${s.label}: ${byId(x.id)?.name}${x.portion !== 1 ? ` (${x.portion}×)` : ''} – ${x.kcal} kcal`; }).join('\n')).join('\n\n');
 }
 
 /* SVG: BMI gauge (half circle) and macro donut */
@@ -876,7 +877,7 @@ function renderProfile() {
 // Content is visible immediately: no scroll-reveal delays, no tilt, no magnetic buttons.
 function bindEffects() {
   $$('[data-reveal]:not(.in)').forEach(el => el.classList.add('in'));
-  window.FX && FX.bind(); // Motion: reveals, counters, presses (js/motion-fx.js)
+  window.FX && FX.bind(); // card reveals (js/fx.js)
 }
 // Number roll used by counters and the live calorie total
 function countTo(el, from, to, ms) {
@@ -887,23 +888,6 @@ function countTo(el, from, to, ms) {
   requestAnimationFrame(tick);
 }
 // Text Rotate (21st.dev): hero word cycles every 2.4s; width eases to fit each word
-let rotTimer;
-function startRotate() {
-  const box = $('#rot'); if (!box || REDUCED || rotTimer) return;
-  const words = ['planned', 'balanced', 'Jain-friendly', 'protein-rich', 'portioned'];
-  let i = 0;
-  const fit = el => { box.style.width = Math.ceil(el.offsetWidth + 2) + 'px'; };
-  fit($('.rot-w', box));
-  if (document.fonts) document.fonts.ready.then(() => fit($('.rot-w:not(.out)', box))); // re-measure once Lora loads
-  rotTimer = setInterval(() => {
-    if (document.hidden || current !== 'home') return;
-    const old = $('.rot-w:not(.out)', box); i = (i + 1) % words.length;
-    const nw = document.createElement('span'); nw.className = 'rot-w grad in'; nw.textContent = words[i];
-    box.append(nw); fit(nw);
-    requestAnimationFrame(() => requestAnimationFrame(() => { nw.classList.remove('in'); old.classList.add('out'); }));
-    setTimeout(() => old.remove(), 360);
-  }, 2400);
-}
 
 // Keyboard shortcuts for speed: D dashboard, P plan, R recipes, H home, / search recipes
 addEventListener('keydown', e => {
