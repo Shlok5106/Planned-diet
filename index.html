@@ -1078,6 +1078,57 @@ dialog.modal::backdrop{background:rgba(0,0,0,.36);-webkit-backdrop-filter:blur(8
 @keyframes flameBump{35%{transform:scale(1.25) rotate(-8deg)}}
 /* Motion starting states are set by JS only (content is visible without JS) */
 @media (prefers-reduced-motion:reduce){.flip-in,.rot,.rot-w{transition:none}}
+/* ======================= HYPERACTIVE MOTION LAYER (js/motion-max.js) ======================= */
+.fx-progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#059669,#6ee7b7,#fbbf24);pointer-events:none}
+.fx-deco{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#v-home .band-green>.wrap,#v-home .band-green>.hero{position:relative;z-index:1}
+.fx-deco .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;mix-blend-mode:screen}
+.fx-deco .b1{width:42vw;height:42vw;left:-10vw;top:-12vw;background:#059669;animation:fxDrift1 14s ease-in-out infinite alternate}
+.fx-deco .b2{width:36vw;height:36vw;right:-8vw;top:10%;background:#10b981;opacity:.35;animation:fxDrift2 17s ease-in-out infinite alternate}
+.fx-deco .b3{width:30vw;height:30vw;left:35%;bottom:-18vw;background:#fbbf24;opacity:.16;animation:fxDrift3 20s ease-in-out infinite alternate}
+.fx-deco .spot{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),rgba(110,231,183,.18),transparent 60%);transition:background .1s}
+@keyframes fxDrift1{to{transform:translate(18vw,10vw) scale(1.2)}}
+@keyframes fxDrift2{to{transform:translate(-14vw,12vw) scale(.85)}}
+@keyframes fxDrift3{to{transform:translate(-20vw,-8vw) scale(1.3)}}
+.fx-deco .leaf{position:absolute;color:#6ee7b7;opacity:0;aspect-ratio:1}
+.fx-deco .leaf svg{width:100%;height:100%;display:block;transform:rotate(var(--r));animation:fxFloat var(--d) ease-in-out infinite alternate}
+@keyframes fxFloat{to{transform:rotate(calc(var(--r) + 25deg)) translateY(-18px)}}
+/* main button: shimmer sweep */
+.hero .btn-hero{position:relative;overflow:hidden;isolation:isolate}
+.hero .btn-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(16,185,129,.28) 50%,transparent 70%);transform:translateX(-120%);animation:fxSheen 3.2s 1.2s ease-in-out infinite}
+@keyframes fxSheen{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.btn-primary{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%)!important;background-size:250% 100%!important;background-position:120% 0!important;transition:background-position .6s ease!important}
+@media (hover:hover){.btn-primary:hover{background-position:-20% 0!important}}
+/* ripple + bursts */
+.fx-clip{overflow:hidden}
+.fx-ripple{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;transform:scale(0)}
+.fx-layer{position:fixed;inset:0;pointer-events:none;z-index:400}
+.fx-bit{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:2px}
+.fx-bit.lf{width:16px;height:16px;margin:-8px 0 0 -8px;background:none}.fx-bit.lf svg{width:100%;height:100%;display:block}
+.fx-conf{position:absolute;width:9px;height:14px;margin:-7px 0 0 -4px;border-radius:2px;will-change:transform}
+.fx-conf.rd{width:10px;height:10px;border-radius:50%}
+.fx-conf.lf{width:18px;height:18px;background:none}.fx-conf.lf svg{width:100%;height:100%;display:block}
+.fx-drop{position:absolute;width:8px;height:11px;margin-left:-4px;background:#3b82f6;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+/* 3D tilt with cursor glow */
+.fx-tilt{transform-style:preserve-3d;will-change:transform;position:relative}
+.fx-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(16,185,129,.14),transparent 55%)}
+.fx-tilt:hover::after{opacity:1}
+.tiles,.r-grid,.founders,.metrics,.dash{perspective:1200px}
+/* recipe photo zoom */
+.r-card .r-art{overflow:hidden}.r-card .r-art>svg,.r-card .r-art>img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.r-card:hover .r-art>svg,.r-card:hover .r-art>img{transform:scale(1.1) rotate(-2deg)}}
+/* headings word by word */
+.w9{display:inline-block;transform-origin:50% 100%}
+#v-home h2,.page-head h1{perspective:600px}
+/* nav links: sliding underline */
+.nav a:not(.brand):not(.island-btn){background:linear-gradient(currentColor,currentColor) 50% 100%/0 2px no-repeat;transition:background-size .25s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.nav a:not(.brand):not(.island-btn):hover{background-size:70% 2px}}
+/* progress bars glow while filling */
+.bar i,.q-bar i{position:relative;overflow:hidden}
+.bar i::after,.q-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:fxBar 2.2s ease-in-out infinite}
+@keyframes fxBar{60%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.fx-deco,.fx-progress{display:none}.hero .btn-hero::after,.bar i::after,.q-bar i::after,.fx-deco .blob,.fx-deco .leaf svg{animation:none}}
+@media print{.fx-progress,.fx-layer,.fx-deco{display:none!important}}
 </style>
 
 
@@ -1131,5 +1182,6 @@ dialog.modal::backdrop{background:rgba(0,0,0,.36);-webkit-backdrop-filter:blur(8
 <!-- Motion (motion.dev) loads after the app is already usable, then enhances it -->
 <script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js" defer></script>
 <script src="js/motion-fx.js" defer></script>
+<script src="js/motion-max.js" defer></script>
 </body>
 </html>
